@@ -12,6 +12,7 @@ Built for InnoVedam 2026 (28-29 Nov), problem statement PS04 / Before It Breaks.
 4. **Stays honest about uncertainty.** Inferred links, unknown-strength links and links with no telemetry behind them are dashed on the map and flagged "unsure" with the reason. Confidence decays along a path, and results that pass through unsure links say so. The tool never turns a guess into a fact.
 5. **Advises before you ship.** Fix advice is templated per link type and change type: contract tests for API links, migration and backfill tests for Data, dual-publish or replay for Event, token-compat windows for Auth, plus inferred links to confirm by hand and telemetry hot spots.
 6. **Validates itself.** `npm run validate` checks the engine against the rules sheet: propagation direction, weakest-link path risk, change-type filtering, cycle termination, all 36 practice changes, and a 360-run unseen-change drill.
+7. **Tracks the evolving architecture.** Every rescan (either dataset) is diffed against the previous one: the header note says exactly what moved ("+1 link: shipping.js -> db.js") and the last 20 scans are kept in `data/scan-history.json`. Edit the sample app, re-run `npm run parse`, refresh: the map and the change note update together.
 
 ## Datasets
 
@@ -57,8 +58,8 @@ npm run dev          # open http://localhost:3000
 ## Repo structure
 
 ```
-backend/    ps04.js (dataset -> graph.json), index.js + risk.js (sample app), test-ps04.mjs
-data/ps04/  official workbook + parsed JSON (components, dependencies, changes, telemetry)
+backend/    ps04.js (dataset -> graph.json), index.js + risk.js (sample app), scanHistory.js (rescan diff + history), validate.mjs
+data/       ps04/ official workbook + parsed JSON; scan-history.json (last 20 scans, both datasets)
 frontend/   Next.js: components/ (Graph, WhatIfBox, DetailPanel, ScanNote), lib/impact.js
 sample-app/ fake company app with planted breakages (code-scan demo)
 docs/       data contract, team plan, demo script
