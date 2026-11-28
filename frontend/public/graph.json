@@ -1,13 +1,59 @@
 {
   "dataset": "ps04",
-  "scannedAt": "2026-11-28T06:50:58.141Z",
+  "scannedAt": "2026-11-28T07:44:01.204Z",
   "scanNote": {
-    "previousScannedAt": "2026-11-28T06:46:04.861Z",
+    "previousScannedAt": "2026-11-28T07:44:00.599Z",
     "addedNodes": [],
     "removedNodes": [],
     "addedLinks": [],
     "removedLinks": []
   },
+  "history": [
+    {
+      "at": "2026-11-28T07:44:00.563Z",
+      "dataset": "sampleapp",
+      "nodes": 7,
+      "links": 5,
+      "addedNodes": [],
+      "removedNodes": [],
+      "addedLinks": [],
+      "removedLinks": []
+    },
+    {
+      "at": "2026-11-28T07:44:00.599Z",
+      "dataset": "ps04",
+      "nodes": 60,
+      "links": 107,
+      "addedNodes": [],
+      "removedNodes": [],
+      "addedLinks": [],
+      "removedLinks": []
+    },
+    {
+      "at": "2026-11-28T07:44:01.166Z",
+      "dataset": "sampleapp",
+      "nodes": 8,
+      "links": 6,
+      "addedNodes": [
+        "shipping.js"
+      ],
+      "removedNodes": [],
+      "addedLinks": [
+        "shipping.js->db.js:import"
+      ],
+      "removedLinks": []
+    },
+    {
+      "at": "2026-11-28T07:44:01.204Z",
+      "dataset": "ps04",
+      "nodes": 60,
+      "links": 107,
+      "addedNodes": [],
+      "removedNodes": [],
+      "addedLinks": [],
+      "removedLinks": []
+    }
+  ],
   "rules": "Impact flows provider -> consumer. High = hard confirmed link, Degraded = soft confirmed link, Uncertain = inferred or unknown. Path risk is the weakest link, strongest path wins. Simulated exposure, not an outage prediction.",
   "nodes": [
     {
