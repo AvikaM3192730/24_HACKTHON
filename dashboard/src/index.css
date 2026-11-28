@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Clean SaaS canvas dot/grid backgrounds */
+.saas-canvas-light {
+  background-color: #ffffff;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.25) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.saas-canvas-dark {
+  background-color: #080e1a;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Hatched blind-spot pattern utility */
+.blind-spot-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(245, 158, 11, 0.13),
+    rgba(245, 158, 11, 0.13) 5px,
+    transparent 5px,
+    transparent 10px
+  );
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.65);
+}
+
+/* ===== Print report ===== */
+.print-only { display: none; }
+
+@media print {
+  @page { size: A4; margin: 16mm 14mm; }
+  html, body { background: #fff !important; height: auto !important; overflow: visible !important; }
+  .app-shell { display: none !important; }
+  .print-only { display: block !important; }
+  .report-root {
+    font-family: var(--font-sans);
+    color: #0f172a;
+    font-size: 11pt;
+    line-height: 1.45;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .report-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #4f46e5; padding-bottom: 8px; margin-bottom: 14px; }
+  .report-kicker { color: #4f46e5; font-weight: 700; font-size: 10pt; letter-spacing: .06em; text-transform: uppercase; }
+  .report-root h1 { font-size: 22pt; margin: 2px 0 0; }
+  .report-date { color: #475569; font-size: 10pt; }
+  .report-root h2 { font-size: 13pt; color: #4338ca; margin: 18px 0 8px; break-after: avoid; }
+  .report-root h3 { font-size: 11.5pt; margin: 12px 0 6px; break-after: avoid; }
+  .report-facts { border-collapse: collapse; width: 100%; }
+  .report-facts th { text-align: left; width: 28%; color: #475569; font-weight: 600; padding: 4px 0; }
+  .report-facts td { padding: 4px 0; font-weight: 600; }
+  .report-counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .report-count { border: 1px solid; border-radius: 10px; padding: 8px 10px; }
+  .report-count b { display: block; font-size: 20pt; line-height: 1.1; }
+  .report-count span { font-size: 9.5pt; color: #334155; }
+  .report-line { margin: 8px 0 0; color: #334155; }
+  .report-table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+  .report-table th { text-align: left; background: #eef2ff; color: #3730a3; padding: 5px 8px; font-size: 9.5pt; }
+  .report-table td { padding: 5px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  .report-table tr { break-inside: avoid; }
+  .report-group { break-inside: auto; }
+  .report-rules, .report-actions { margin: 0; padding-left: 18px; }
+  .report-rules li, .report-actions li { margin-bottom: 5px; break-inside: avoid; }
+  .report-foot { margin-top: 22px; padding-top: 8px; border-top: 1px solid #cbd5e1; color: #475569; font-size: 9.5pt; font-style: italic; }
+}
+@media print {
+  .report-root h1, .report-root h2, .report-root h3 { font-weight: 700; }
+  .report-rules { list-style: disc; }
+  .report-actions { list-style: decimal; }
+}
