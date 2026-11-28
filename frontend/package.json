@@ -8,10 +8,9 @@
     "start": "next start"
   },
   "dependencies": {
-    "next": "*",
-    "react": "*",
-    "react-dom": "*",
-    "react-force-graph-2d": "*"
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-force-graph-2d": "1.29.3"
   }
 }
-
