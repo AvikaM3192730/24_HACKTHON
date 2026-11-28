@@ -94,6 +94,14 @@ export default function WhatIfBox({ graph, impact, onRun, onClear }) {
 
       {impact && summary && (
         <div style={{ marginTop: 10, fontSize: 14 }}>
+          {summary.total > 0 && summary.High === 0 && summary.Degraded === 0 && (
+            <p style={{ margin: "6px 0", padding: 8, background: "#f0f0f2", border: "1px dashed #8e8e93", borderRadius: 6 }}>
+              <b>
+                {summary.total} {summary.total === 1 ? "component" : "components"} possibly exposed, unconfirmed.
+              </b>{" "}
+              Every path runs through an inferred link, so this is not low risk. Confirm these links by hand before shipping.
+            </p>
+          )}
           <p style={{ margin: "6px 0" }}>
             Changing <b>{nameOf(impact.root)}</b> ({impact.changeType}) exposes{" "}
             <b>{summary.total}</b> {summary.total === 1 ? "component" : "components"}:{" "}
@@ -116,6 +124,14 @@ export default function WhatIfBox({ graph, impact, onRun, onClear }) {
                     directCount === 1 ? "dependent" : "dependents"
                   }, but no dependents use this contract type (${impact.changeType}), so nothing is exposed.`}{" "}
               That means safe on the current map, not risk-free: inferred links could hide more.
+            </p>
+          )}
+          <p style={{ margin: "6px 0", fontSize: 12, color: "#666" }}>
+            Click any dot on the map to see its path, links and how it is exposed.
+          </p>
+          {advice.some((x) => x.startsWith("Telemetry:")) && (
+            <p style={{ margin: "6px 0", fontSize: 12, color: "#666" }}>
+              Telemetry figures are sample data from the PS04 workbook, not live monitoring.
             </p>
           )}
           <p style={{ margin: "6px 0", fontSize: 12, color: "#888" }}>
