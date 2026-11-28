@@ -10,11 +10,18 @@ const ForceGraph2D = dynamic(
   { ssr: false }
 );
 
+// Risk colours only appear after a what-if run (or on the node you click).
+// At rest every service is neutral grey, so nothing reads as "affected".
 const RISK_COLORS = { 3: "#e5484d", 2: "#f5a524", 1: "#8e8e93" };
-const TIER_COLORS = { "Tier 0": "#e5484d", "Tier 1": "#f5a524", "Tier 2": "#46a758" };
 const LEGACY_RISK = { high: "#e5484d", medium: "#f5a524", low: "#46a758" };
 const KIND_COLORS = { API: "#4c8dff", Data: "#46a758", Event: "#b16cf0", Auth: "#f5a524", import: "#999999" };
+const NEUTRAL = "#b0b6c0";
+const SELECT_BLUE = "#4c8dff";
 const DIM = "#e3e3e6";
+
+// Importance (criticality tier) is shown as dot size, never as colour.
+const TIER_SIZE = { "Tier 0": 8, "Tier 1": 6, "Tier 2": 4.5 };
+const baseRadius = (n) => TIER_SIZE[n.criticality] || 6;
 
 export default function Graph({ graph, selected, impact, onSelect }) {
   const fgRef = useRef();
@@ -32,15 +39,29 @@ export default function Graph({ graph, selected, impact, onSelect }) {
     ro.observe(wrapRef.current);
     return () => ro.disconnect();
   }, []);
+  // Spread the layout out a little more than the default so nodes separate.
+  useEffect(() => {
+    if (fgRef.current) {
+      const charge = fgRef.current.d3Force("charge");
+      if (charge) charge.strength(-80);
+    }
+  }, [graph]);
+  // Keep the whole map in frame when a what-if result changes the picture.
+  useEffect(() => {
+    if (!fgRef.current) return;
+    const t = setTimeout(() => fgRef.current && fgRef.current.zoomToFit(500, 60), 500);
+    return () => clearTimeout(t);
+  }, [impact]);
   const idOf = (x) => (typeof x === "object" ? x.id : x);
 
   const nodeFill = (n) => {
     if (impact) {
-      if (n.id === impact.root) return "#4c8dff";
+      if (n.id === impact.root) return SELECT_BLUE;
       const hit = impact.affected[n.id];
       return hit ? RISK_COLORS[hit.level] : DIM;
     }
-    return TIER_COLORS[n.criticality] || LEGACY_RISK[n.risk] || "#999";
+    if (n.id === selected) return LEGACY_RISK[n.risk] || SELECT_BLUE;
+    return NEUTRAL;
   };
 
   const linkIsActive = (l) => {
@@ -53,7 +74,7 @@ export default function Graph({ graph, selected, impact, onSelect }) {
 
   const paintNode = useCallback(
     (n, ctx, globalScale) => {
-      const r = n.id === selected ? 8 : 6;
+      const r = baseRadius(n) + (n.id === selected ? 2 : 0);
       ctx.beginPath();
       ctx.arc(n.x, n.y, r, 0, 2 * Math.PI);
       ctx.fillStyle = nodeFill(n);
@@ -72,6 +93,10 @@ export default function Graph({ graph, selected, impact, onSelect }) {
         ctx.stroke();
         ctx.setLineDash([]);
       }
+      // Labels only for the selected service and the ones a what-if flagged;
+      // everything else stays unlabelled so the map stays readable.
+      const inImpact = Boolean(impact) && (n.id === impact.root || Boolean(impact.affected[n.id]));
+      if (n.id !== selected && !inImpact) return;
       const label = n.name || n.id;
       const fontSize = Math.max(11 / globalScale, 2.5);
       ctx.font = fontSize + "px sans-serif";
