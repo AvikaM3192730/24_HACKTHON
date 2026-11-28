@@ -2,6 +2,7 @@
 // Run from this folder: npm run parse:ps04
 const path = require("path");
 const fs = require("fs");
+const { scanFields } = require("./scanHistory");
 
 const DATA = path.join(__dirname, "..", "data", "ps04");
 const OUT_FILE = path.join(__dirname, "..", "frontend", "public", "graph.json");
@@ -105,33 +106,13 @@ function main() {
     return node;
   });
 
-  // rescan / change note: what moved since the last committed scan
-  let scanNote = null;
-  if (fs.existsSync(OUT_FILE)) {
-    try {
-      const prev = JSON.parse(fs.readFileSync(OUT_FILE, "utf8"));
-      if (prev.dataset === "ps04") {
-        const prevNodes = new Set(prev.nodes.map((n) => n.id));
-        const prevLinks = new Set(prev.links.map((l) => l.source + "->" + l.target + ":" + l.kind));
-        const nowNodes = new Set(nodes.map((n) => n.id));
-        const nowLinks = new Set(links.map((l) => l.source + "->" + l.target + ":" + l.kind));
-        scanNote = {
-          previousScannedAt: prev.scannedAt || null,
-          addedNodes: [...nowNodes].filter((x) => !prevNodes.has(x)),
-          removedNodes: [...prevNodes].filter((x) => !nowNodes.has(x)),
-          addedLinks: [...nowLinks].filter((x) => !prevLinks.has(x)),
-          removedLinks: [...prevLinks].filter((x) => !nowLinks.has(x)),
-        };
-      }
-    } catch (e) {
-      scanNote = null;
-    }
-  }
+  // rescan / change note: what moved since the last committed scan,
+  // plus scan history (shared with the sample-app scanner via scanHistory.js)
+  const scan = scanFields("ps04", OUT_FILE, nodes, links);
 
   const graph = {
     dataset: "ps04",
-    scannedAt: new Date().toISOString(),
-    scanNote,
+    ...scan,
     rules: "Impact flows provider -> consumer. High = hard confirmed link, Degraded = soft confirmed link, Uncertain = inferred or unknown. Path risk is the weakest link, strongest path wins. Simulated exposure, not an outage prediction.",
     nodes,
     links,
