@@ -1,4 +1,5 @@
 import { LEVEL_NAMES } from "../lib/impact";
+import { whyExposed } from "../lib/why";
 
 const idOf = (x) => (typeof x === "object" ? x.id : x);
 
@@ -123,6 +124,16 @@ export default function DetailPanel({ graph, selected, impact }) {
               </span>
             )}
           </p>
+          <div style={{ fontSize: 13, marginTop: 6 }}>
+            <b>Why (PS04 rules):</b>
+            <ul style={{ paddingLeft: 18, margin: "4px 0" }}>
+              {whyExposed(graph, impact, selected, nameOf).map((w) => (
+                <li key={w.rule}>
+                  <b>{w.rule}</b>: {w.text}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       )}
 
