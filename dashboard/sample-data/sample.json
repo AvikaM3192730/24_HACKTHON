@@ -1,0 +1,244 @@
+{
+  "nodes": [
+    {
+      "id": "S01",
+      "name": "web-storefront",
+      "owner": "Team Web",
+      "criticality": "Tier 1",
+      "domain": "Frontend",
+      "type": "API"
+    },
+    {
+      "id": "S02",
+      "name": "mobile-app-api",
+      "owner": "Team Mobile",
+      "criticality": "Tier 1",
+      "domain": "Frontend",
+      "type": "Gateway"
+    },
+    {
+      "id": "S03",
+      "name": "auth-service",
+      "owner": "Team Identity",
+      "criticality": "Tier 0",
+      "domain": "Identity",
+      "type": "API"
+    },
+    {
+      "id": "S04",
+      "name": "catalog-service",
+      "owner": "Team Catalog",
+      "criticality": "Tier 1",
+      "domain": "Commerce",
+      "type": "API"
+    },
+    {
+      "id": "S05",
+      "name": "cart-service",
+      "owner": "Team Shop",
+      "criticality": "Tier 1",
+      "domain": "Commerce",
+      "type": "API"
+    },
+    {
+      "id": "S06",
+      "name": "checkout-service",
+      "owner": "Team Shop",
+      "criticality": "Tier 0",
+      "domain": "Commerce",
+      "type": "API"
+    },
+    {
+      "id": "S07",
+      "name": "payments-gateway",
+      "owner": "Team Payments",
+      "criticality": "Tier 0",
+      "domain": "Billing",
+      "type": "Gateway"
+    },
+    {
+      "id": "S08",
+      "name": "orders-db",
+      "owner": "Team Shop",
+      "criticality": "Tier 0",
+      "domain": "Commerce",
+      "type": "Database"
+    },
+    {
+      "id": "S09",
+      "name": "inventory-service",
+      "owner": "Team Fulfillment",
+      "criticality": "Tier 1",
+      "domain": "Fulfillment",
+      "type": "API"
+    },
+    {
+      "id": "S10",
+      "name": "shipping-adapter",
+      "owner": "Team Fulfillment",
+      "criticality": "Tier 2",
+      "domain": "Fulfillment",
+      "type": "Adapter"
+    },
+    {
+      "id": "S11",
+      "name": "notification-worker",
+      "owner": "Team Comms",
+      "criticality": "Tier 2",
+      "domain": "Platform",
+      "type": "Worker"
+    },
+    {
+      "id": "S12",
+      "name": "analytics-pipeline",
+      "owner": "Team Data",
+      "criticality": "Tier 2",
+      "domain": "Analytics",
+      "type": "Scheduler"
+    }
+  ],
+  "links": [
+    {
+      "source": "S01",
+      "target": "S03",
+      "kind": "Auth",
+      "strength": "Hard",
+      "evidence": "Confirmed"
+    },
+    {
+      "source": "S02",
+      "target": "S03",
+      "kind": "Auth",
+      "strength": "Hard",
+      "evidence": "Confirmed"
+    },
+    {
+      "source": "S01",
+      "target": "S04",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Observed"
+    },
+    {
+      "source": "S01",
+      "target": "S05",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Confirmed"
+    },
+    {
+      "source": "S05",
+      "target": "S06",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Confirmed"
+    },
+    {
+      "source": "S06",
+      "target": "S07",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Observed"
+    },
+    {
+      "source": "S06",
+      "target": "S08",
+      "kind": "Data",
+      "strength": "Hard",
+      "evidence": "Confirmed"
+    },
+    {
+      "source": "S06",
+      "target": "S09",
+      "kind": "API",
+      "strength": "Soft",
+      "evidence": "Confirmed"
+    },
+    {
+      "source": "S09",
+      "target": "S08",
+      "kind": "Data",
+      "strength": "Hard",
+      "evidence": "Inferred"
+    },
+    {
+      "source": "S09",
+      "target": "S10",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Confirmed"
+    },
+    {
+      "source": "S10",
+      "target": "S09",
+      "kind": "Event",
+      "strength": "Soft",
+      "evidence": "Inferred"
+    },
+    {
+      "source": "S07",
+      "target": "S06",
+      "kind": "Event",
+      "strength": "Soft",
+      "evidence": "Confirmed"
+    },
+    {
+      "source": "S11",
+      "target": "S06",
+      "kind": "Event",
+      "strength": "Hard",
+      "evidence": "Confirmed"
+    },
+    {
+      "source": "S11",
+      "target": "S03",
+      "kind": "Auth",
+      "strength": "Soft",
+      "evidence": "Confirmed"
+    },
+    {
+      "source": "S12",
+      "target": "S08",
+      "kind": "Data",
+      "strength": "Soft",
+      "evidence": "Inferred"
+    },
+    {
+      "source": "S12",
+      "target": "S09",
+      "kind": "Data",
+      "strength": "Unknown",
+      "evidence": "Inferred"
+    }
+  ],
+  "changes": [
+    {
+      "id": "C1",
+      "component": "S03",
+      "type": "Auth incompatible",
+      "urgency": "Emergency",
+      "description": "Change the login token format in auth-service"
+    },
+    {
+      "id": "C2",
+      "component": "S08",
+      "type": "Schema incompatible",
+      "urgency": "Planned",
+      "description": "Rename order columns in orders-db"
+    },
+    {
+      "id": "C3",
+      "component": "S07",
+      "type": "Unavailable",
+      "urgency": "Emergency",
+      "description": "Payments gateway outage"
+    },
+    {
+      "id": "C4",
+      "component": "S09",
+      "type": "Event incompatible",
+      "urgency": "Planned",
+      "description": "Change inventory event format"
+    }
+  ]
+}
