@@ -1,6 +1,77 @@
 {
   "dataset": "sampleapp",
-  "scannedAt": "2026-11-28T06:46:05.435Z",
+  "scannedAt": "2026-11-28T07:44:14.086Z",
+  "scanNote": {
+    "previousScannedAt": "2026-11-28T07:44:01.166Z",
+    "addedNodes": [],
+    "removedNodes": [
+      "shipping.js"
+    ],
+    "addedLinks": [],
+    "removedLinks": [
+      "shipping.js->db.js:import"
+    ]
+  },
+  "history": [
+    {
+      "at": "2026-11-28T07:44:00.563Z",
+      "dataset": "sampleapp",
+      "nodes": 7,
+      "links": 5,
+      "addedNodes": [],
+      "removedNodes": [],
+      "addedLinks": [],
+      "removedLinks": []
+    },
+    {
+      "at": "2026-11-28T07:44:00.599Z",
+      "dataset": "ps04",
+      "nodes": 60,
+      "links": 107,
+      "addedNodes": [],
+      "removedNodes": [],
+      "addedLinks": [],
+      "removedLinks": []
+    },
+    {
+      "at": "2026-11-28T07:44:01.166Z",
+      "dataset": "sampleapp",
+      "nodes": 8,
+      "links": 6,
+      "addedNodes": [
+        "shipping.js"
+      ],
+      "removedNodes": [],
+      "addedLinks": [
+        "shipping.js->db.js:import"
+      ],
+      "removedLinks": []
+    },
+    {
+      "at": "2026-11-28T07:44:01.204Z",
+      "dataset": "ps04",
+      "nodes": 60,
+      "links": 107,
+      "addedNodes": [],
+      "removedNodes": [],
+      "addedLinks": [],
+      "removedLinks": []
+    },
+    {
+      "at": "2026-11-28T07:44:14.086Z",
+      "dataset": "sampleapp",
+      "nodes": 7,
+      "links": 5,
+      "addedNodes": [],
+      "removedNodes": [
+        "shipping.js"
+      ],
+      "addedLinks": [],
+      "removedLinks": [
+        "shipping.js->db.js:import"
+      ]
+    }
+  ],
   "nodes": [
     {
       "id": "auth.js",
