@@ -1,0 +1,542 @@
+[
+  {
+    "component_id": "S001",
+    "name": "identity-gateway",
+    "domain": "Identity",
+    "type": "Gateway",
+    "criticality": "Tier 1",
+    "version": "v4.3",
+    "owner": "Team B"
+  },
+  {
+    "component_id": "S002",
+    "name": "identity-api",
+    "domain": "Identity",
+    "type": "API",
+    "criticality": "Tier 0",
+    "version": "v3.4",
+    "owner": "Team C"
+  },
+  {
+    "component_id": "S003",
+    "name": "identity-worker",
+    "domain": "Identity",
+    "type": "Worker",
+    "criticality": "Tier 2",
+    "version": "v5.1",
+    "owner": "Team E"
+  },
+  {
+    "component_id": "S004",
+    "name": "identity-database",
+    "domain": "Identity",
+    "type": "Database",
+    "criticality": "Tier 2",
+    "version": "v3.5",
+    "owner": "Team E"
+  },
+  {
+    "component_id": "S005",
+    "name": "identity-cache",
+    "domain": "Identity",
+    "type": "Cache",
+    "criticality": "Tier 1",
+    "version": "v4.7",
+    "owner": "Team E"
+  },
+  {
+    "component_id": "S006",
+    "name": "identity-queue",
+    "domain": "Identity",
+    "type": "Queue",
+    "criticality": "Tier 2",
+    "version": "v1.3",
+    "owner": "Team A"
+  },
+  {
+    "component_id": "S007",
+    "name": "identity-adapter",
+    "domain": "Identity",
+    "type": "Adapter",
+    "criticality": "Tier 1",
+    "version": "v2.6",
+    "owner": "Team E"
+  },
+  {
+    "component_id": "S008",
+    "name": "identity-scheduler",
+    "domain": "Identity",
+    "type": "Scheduler",
+    "criticality": "Tier 2",
+    "version": "v3.9",
+    "owner": "Team A"
+  },
+  {
+    "component_id": "S009",
+    "name": "identity-reporting",
+    "domain": "Identity",
+    "type": "Reporting",
+    "criticality": "Tier 1",
+    "version": "v4.7",
+    "owner": "Team F"
+  },
+  {
+    "component_id": "S010",
+    "name": "identity-policy",
+    "domain": "Identity",
+    "type": "Policy",
+    "criticality": "Tier 0",
+    "version": "v5.5",
+    "owner": "Team D"
+  },
+  {
+    "component_id": "S011",
+    "name": "commerce-gateway",
+    "domain": "Commerce",
+    "type": "Gateway",
+    "criticality": "Tier 0",
+    "version": "v5.3",
+    "owner": "Team E"
+  },
+  {
+    "component_id": "S012",
+    "name": "commerce-api",
+    "domain": "Commerce",
+    "type": "API",
+    "criticality": "Tier 2",
+    "version": "v4.2",
+    "owner": "Team F"
+  },
+  {
+    "component_id": "S013",
+    "name": "commerce-worker",
+    "domain": "Commerce",
+    "type": "Worker",
+    "criticality": "Tier 1",
+    "version": "v3.1",
+    "owner": "Team A"
+  },
+  {
+    "component_id": "S014",
+    "name": "commerce-database",
+    "domain": "Commerce",
+    "type": "Database",
+    "criticality": "Tier 0",
+    "version": "v3.6",
+    "owner": "Team E"
+  },
+  {
+    "component_id": "S015",
+    "name": "commerce-cache",
+    "domain": "Commerce",
+    "type": "Cache",
+    "criticality": "Tier 2",
+    "version": "v3.3",
+    "owner": "Team D"
+  },
+  {
+    "component_id": "S016",
+    "name": "commerce-queue",
+    "domain": "Commerce",
+    "type": "Queue",
+    "criticality": "Tier 2",
+    "version": "v3.9",
+    "owner": "Team C"
+  },
+  {
+    "component_id": "S017",
+    "name": "commerce-adapter",
+    "domain": "Commerce",
+    "type": "Adapter",
+    "criticality": "Tier 0",
+    "version": "v4.4",
+    "owner": "Team A"
+  },
+  {
+    "component_id": "S018",
+    "name": "commerce-scheduler",
+    "domain": "Commerce",
+    "type": "Scheduler",
+    "criticality": "Tier 2",
+    "version": "v1.0",
+    "owner": "Team F"
+  },
+  {
+    "component_id": "S019",
+    "name": "commerce-reporting",
+    "domain": "Commerce",
+    "type": "Reporting",
+    "criticality": "Tier 0",
+    "version": "v4.7",
+    "owner": "Team A"
+  },
+  {
+    "component_id": "S020",
+    "name": "commerce-policy",
+    "domain": "Commerce",
+    "type": "Policy",
+    "criticality": "Tier 2",
+    "version": "v4.8",
+    "owner": "Team A"
+  },
+  {
+    "component_id": "S021",
+    "name": "fulfillment-gateway",
+    "domain": "Fulfillment",
+    "type": "Gateway",
+    "criticality": "Tier 2",
+    "version": "v4.0",
+    "owner": "Team C"
+  },
+  {
+    "component_id": "S022",
+    "name": "fulfillment-api",
+    "domain": "Fulfillment",
+    "type": "API",
+    "criticality": "Tier 2",
+    "version": "v1.7",
+    "owner": "Team F"
+  },
+  {
+    "component_id": "S023",
+    "name": "fulfillment-worker",
+    "domain": "Fulfillment",
+    "type": "Worker",
+    "criticality": "Tier 2",
+    "version": "v4.2",
+    "owner": "Team C"
+  },
+  {
+    "component_id": "S024",
+    "name": "fulfillment-database",
+    "domain": "Fulfillment",
+    "type": "Database",
+    "criticality": "Tier 0",
+    "version": "v1.8",
+    "owner": "Team F"
+  },
+  {
+    "component_id": "S025",
+    "name": "fulfillment-cache",
+    "domain": "Fulfillment",
+    "type": "Cache",
+    "criticality": "Tier 0",
+    "version": "v5.2",
+    "owner": "Team D"
+  },
+  {
+    "component_id": "S026",
+    "name": "fulfillment-queue",
+    "domain": "Fulfillment",
+    "type": "Queue",
+    "criticality": "Tier 0",
+    "version": "v2.4",
+    "owner": "Team F"
+  },
+  {
+    "component_id": "S027",
+    "name": "fulfillment-adapter",
+    "domain": "Fulfillment",
+    "type": "Adapter",
+    "criticality": "Tier 1",
+    "version": "v2.9",
+    "owner": "Team F"
+  },
+  {
+    "component_id": "S028",
+    "name": "fulfillment-scheduler",
+    "domain": "Fulfillment",
+    "type": "Scheduler",
+    "criticality": "Tier 2",
+    "version": "v1.4",
+    "owner": "Team E"
+  },
+  {
+    "component_id": "S029",
+    "name": "fulfillment-reporting",
+    "domain": "Fulfillment",
+    "type": "Reporting",
+    "criticality": "Tier 0",
+    "version": "v4.8",
+    "owner": "Team E"
+  },
+  {
+    "component_id": "S030",
+    "name": "fulfillment-policy",
+    "domain": "Fulfillment",
+    "type": "Policy",
+    "criticality": "Tier 2",
+    "version": "v1.7",
+    "owner": "Team F"
+  },
+  {
+    "component_id": "S031",
+    "name": "billing-gateway",
+    "domain": "Billing",
+    "type": "Gateway",
+    "criticality": "Tier 0",
+    "version": "v5.9",
+    "owner": "Team E"
+  },
+  {
+    "component_id": "S032",
+    "name": "billing-api",
+    "domain": "Billing",
+    "type": "API",
+    "criticality": "Tier 1",
+    "version": "v3.2",
+    "owner": "Team B"
+  },
+  {
+    "component_id": "S033",
+    "name": "billing-worker",
+    "domain": "Billing",
+    "type": "Worker",
+    "criticality": "Tier 0",
+    "version": "v1.6",
+    "owner": "Team F"
+  },
+  {
+    "component_id": "S034",
+    "name": "billing-database",
+    "domain": "Billing",
+    "type": "Database",
+    "criticality": "Tier 0",
+    "version": "v5.6",
+    "owner": "Team C"
+  },
+  {
+    "component_id": "S035",
+    "name": "billing-cache",
+    "domain": "Billing",
+    "type": "Cache",
+    "criticality": "Tier 0",
+    "version": "v4.1",
+    "owner": "Team E"
+  },
+  {
+    "component_id": "S036",
+    "name": "billing-queue",
+    "domain": "Billing",
+    "type": "Queue",
+    "criticality": "Tier 0",
+    "version": "v5.6",
+    "owner": "Team B"
+  },
+  {
+    "component_id": "S037",
+    "name": "billing-adapter",
+    "domain": "Billing",
+    "type": "Adapter",
+    "criticality": "Tier 2",
+    "version": "v4.5",
+    "owner": "Team A"
+  },
+  {
+    "component_id": "S038",
+    "name": "billing-scheduler",
+    "domain": "Billing",
+    "type": "Scheduler",
+    "criticality": "Tier 1",
+    "version": "v2.7",
+    "owner": "Team A"
+  },
+  {
+    "component_id": "S039",
+    "name": "billing-reporting",
+    "domain": "Billing",
+    "type": "Reporting",
+    "criticality": "Tier 2",
+    "version": "v2.0",
+    "owner": "Team D"
+  },
+  {
+    "component_id": "S040",
+    "name": "billing-policy",
+    "domain": "Billing",
+    "type": "Policy",
+    "criticality": "Tier 2",
+    "version": "v1.9",
+    "owner": "Team B"
+  },
+  {
+    "component_id": "S041",
+    "name": "analytics-gateway",
+    "domain": "Analytics",
+    "type": "Gateway",
+    "criticality": "Tier 0",
+    "version": "v1.4",
+    "owner": "Team B"
+  },
+  {
+    "component_id": "S042",
+    "name": "analytics-api",
+    "domain": "Analytics",
+    "type": "API",
+    "criticality": "Tier 1",
+    "version": "v4.4",
+    "owner": "Team B"
+  },
+  {
+    "component_id": "S043",
+    "name": "analytics-worker",
+    "domain": "Analytics",
+    "type": "Worker",
+    "criticality": "Tier 2",
+    "version": "v4.4",
+    "owner": "Team E"
+  },
+  {
+    "component_id": "S044",
+    "name": "analytics-database",
+    "domain": "Analytics",
+    "type": "Database",
+    "criticality": "Tier 1",
+    "version": "v5.1",
+    "owner": "Team C"
+  },
+  {
+    "component_id": "S045",
+    "name": "analytics-cache",
+    "domain": "Analytics",
+    "type": "Cache",
+    "criticality": "Tier 2",
+    "version": "v2.2",
+    "owner": "Team D"
+  },
+  {
+    "component_id": "S046",
+    "name": "analytics-queue",
+    "domain": "Analytics",
+    "type": "Queue",
+    "criticality": "Tier 2",
+    "version": "v1.6",
+    "owner": "Team A"
+  },
+  {
+    "component_id": "S047",
+    "name": "analytics-adapter",
+    "domain": "Analytics",
+    "type": "Adapter",
+    "criticality": "Tier 1",
+    "version": "v4.4",
+    "owner": "Team F"
+  },
+  {
+    "component_id": "S048",
+    "name": "analytics-scheduler",
+    "domain": "Analytics",
+    "type": "Scheduler",
+    "criticality": "Tier 1",
+    "version": "v3.1",
+    "owner": "Team A"
+  },
+  {
+    "component_id": "S049",
+    "name": "analytics-reporting",
+    "domain": "Analytics",
+    "type": "Reporting",
+    "criticality": "Tier 2",
+    "version": "v5.9",
+    "owner": "Team D"
+  },
+  {
+    "component_id": "S050",
+    "name": "analytics-policy",
+    "domain": "Analytics",
+    "type": "Policy",
+    "criticality": "Tier 0",
+    "version": "v4.4",
+    "owner": "Team D"
+  },
+  {
+    "component_id": "S051",
+    "name": "platform-gateway",
+    "domain": "Platform",
+    "type": "Gateway",
+    "criticality": "Tier 0",
+    "version": "v2.3",
+    "owner": "Team F"
+  },
+  {
+    "component_id": "S052",
+    "name": "platform-api",
+    "domain": "Platform",
+    "type": "API",
+    "criticality": "Tier 2",
+    "version": "v3.9",
+    "owner": "Team D"
+  },
+  {
+    "component_id": "S053",
+    "name": "platform-worker",
+    "domain": "Platform",
+    "type": "Worker",
+    "criticality": "Tier 1",
+    "version": "v4.4",
+    "owner": "Team C"
+  },
+  {
+    "component_id": "S054",
+    "name": "platform-database",
+    "domain": "Platform",
+    "type": "Database",
+    "criticality": "Tier 2",
+    "version": "v3.7",
+    "owner": "Team D"
+  },
+  {
+    "component_id": "S055",
+    "name": "platform-cache",
+    "domain": "Platform",
+    "type": "Cache",
+    "criticality": "Tier 1",
+    "version": "v4.8",
+    "owner": "Team F"
+  },
+  {
+    "component_id": "S056",
+    "name": "platform-queue",
+    "domain": "Platform",
+    "type": "Queue",
+    "criticality": "Tier 1",
+    "version": "v5.9",
+    "owner": "Team A"
+  },
+  {
+    "component_id": "S057",
+    "name": "platform-adapter",
+    "domain": "Platform",
+    "type": "Adapter",
+    "criticality": "Tier 0",
+    "version": "v5.2",
+    "owner": "Team D"
+  },
+  {
+    "component_id": "S058",
+    "name": "platform-scheduler",
+    "domain": "Platform",
+    "type": "Scheduler",
+    "criticality": "Tier 1",
+    "version": "v4.9",
+    "owner": "Team A"
+  },
+  {
+    "component_id": "S059",
+    "name": "platform-reporting",
+    "domain": "Platform",
+    "type": "Reporting",
+    "criticality": "Tier 2",
+    "version": "v4.6",
+    "owner": "Team C"
+  },
+  {
+    "component_id": "S060",
+    "name": "platform-policy",
+    "domain": "Platform",
+    "type": "Policy",
+    "criticality": "Tier 2",
+    "version": "v5.5",
+    "owner": "Team A"
+  }
+]
