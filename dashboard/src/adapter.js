@@ -30,6 +30,11 @@ export async function loadGraph(dataset = 'ps04') {
     throw new Error(`Failed to load dataset "${dataset}" from ${path} (${res.status})`);
   }
   const raw = await res.json();
+  return prepareGraph(raw);
+}
+
+/** Turns a graph file (built-in or uploaded) into what the screens use. */
+export function prepareGraph(raw) {
   // Show names instead of ids in the "not sure" reasons (display copy only).
   const nameById = Object.fromEntries(raw.nodes.map((n) => [n.id, n.name]));
   const pretty = (t) => (t ? t.replace(/\bS\d{3}\b/g, (id) => nameById[id] || id) : t);
