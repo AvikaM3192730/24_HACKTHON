@@ -11,6 +11,7 @@
     "next": "*",
     "react": "*",
     "react-dom": "*",
-    "react-force-graph": "*"
+    "react-force-graph-2d": "*"
   }
 }
+
