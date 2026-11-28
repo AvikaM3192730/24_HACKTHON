@@ -1,0 +1,10 @@
+{
+  "nodes": [
+    { "id": "db.js", "affected": 2, "risk": "high", "unsure": false },
+    { "id": "orders.js", "affected": 0, "risk": "low", "unsure": false },
+    { "id": "report.js", "affected": 0, "risk": "low", "unsure": true }
+  ],
+  "links": [
+    { "source": "orders.js", "target": "db.js", "kind": "import", "unsure": false }
+  ]
+}
