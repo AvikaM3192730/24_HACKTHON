@@ -5,6 +5,7 @@ const path = require("path");
 const fs = require("fs");
 const madge = require("madge");
 const { addRisk } = require("./risk");
+const { scanFields } = require("./scanHistory");
 
 const SAMPLE_APP = path.join(__dirname, "..", "sample-app", "src");
 const OUT_FILE = path.join(__dirname, "..", "frontend", "public", "sampleapp.json");
@@ -33,7 +34,10 @@ async function main() {
     }
   }
 
-  const graph = { dataset: "sampleapp", scannedAt: new Date().toISOString(), ...addRisk({ nodes, links }) };
+  const scored = addRisk({ nodes, links });
+  // evolving architecture: diff against the previous scan and keep scan history
+  const scan = scanFields("sampleapp", OUT_FILE, scored.nodes, scored.links);
+  const graph = { dataset: "sampleapp", ...scan, ...scored };
   fs.writeFileSync(OUT_FILE, JSON.stringify(graph, null, 2));
   console.log("Wrote " + graph.nodes.length + " files and " + graph.links.length + " links to sampleapp.json");
 }
