@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 
 // react-force-graph must stay client-only (it uses the canvas API)
 const ForceGraph2D = dynamic(
-  () => import("react-force-graph").then((m) => m.ForceGraph2D),
+  () => import("react-force-graph-2d"),
   { ssr: false }
 );
 
@@ -25,3 +25,4 @@ export default function Graph({ graph, selected, onSelect }) {
     />
   );
 }
+
