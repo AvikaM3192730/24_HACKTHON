@@ -1,0 +1,5 @@
+id,component,type,urgency,description
+C1,S03,Auth incompatible,Emergency,Change the login token format in auth-service
+C2,S08,Schema incompatible,Planned,Rename order columns in orders-db
+C3,S07,Unavailable,Emergency,Payments gateway outage
+C4,S09,Event incompatible,Planned,Change inventory event format
