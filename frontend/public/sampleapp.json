@@ -1,0 +1,80 @@
+{
+  "dataset": "sampleapp",
+  "scannedAt": "2026-11-28T06:46:05.435Z",
+  "nodes": [
+    {
+      "id": "auth.js",
+      "affected": 0,
+      "risk": "low",
+      "unsure": false
+    },
+    {
+      "id": "db.js",
+      "affected": 4,
+      "risk": "high",
+      "unsure": false
+    },
+    {
+      "id": "invoices.js",
+      "affected": 0,
+      "risk": "low",
+      "unsure": false
+    },
+    {
+      "id": "orders.js",
+      "affected": 0,
+      "risk": "low",
+      "unsure": false
+    },
+    {
+      "id": "report.js",
+      "affected": 0,
+      "risk": "low",
+      "unsure": false
+    },
+    {
+      "id": "users.js",
+      "affected": 0,
+      "risk": "low",
+      "unsure": false
+    },
+    {
+      "id": "utils.js",
+      "affected": 1,
+      "risk": "low",
+      "unsure": false
+    }
+  ],
+  "links": [
+    {
+      "source": "auth.js",
+      "target": "db.js",
+      "kind": "import",
+      "unsure": false
+    },
+    {
+      "source": "invoices.js",
+      "target": "db.js",
+      "kind": "import",
+      "unsure": false
+    },
+    {
+      "source": "orders.js",
+      "target": "db.js",
+      "kind": "import",
+      "unsure": false
+    },
+    {
+      "source": "users.js",
+      "target": "db.js",
+      "kind": "import",
+      "unsure": false
+    },
+    {
+      "source": "users.js",
+      "target": "utils.js",
+      "kind": "import",
+      "unsure": false
+    }
+  ]
+}
