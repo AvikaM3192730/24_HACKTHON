@@ -2,6 +2,8 @@
 
 **Live demo:** https://24hackthon-frontend.vercel.app/
 
+**Dashboard (second front end, same engine):** https://before-it-breaks-dashboard.vercel.app/ (source in the `dashboard` folder)
+
 Before you change a piece of software, find out what else it could break.
 
 Built for InnoVedam 2026 (28-29 Nov), problem statement PS04.
