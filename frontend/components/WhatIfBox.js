@@ -1,7 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { blastRadius, summarize, mitigations, LEVEL_NAMES } from "../lib/impact";
+import { blastRadius, summarize, mitigations, edgeLevel, firstHopMatches, LEVELS, LEVEL_NAMES } from "../lib/impact";
+import { scenarioGraph, SCENARIOS } from "../lib/scenario";
+import RulesApplied from "./RulesApplied";
 
 const PS04_TYPES = [
   "Unavailable",
@@ -23,13 +25,38 @@ export default function WhatIfBox({ graph, impact, onRun, onClear }) {
   const [preset, setPreset] = useState("");
   const [component, setComponent] = useState("");
   const [changeType, setChangeType] = useState(types[0]);
+  const [scenario, setScenario] = useState("mapped");
+  const sg = useMemo(() => scenarioGraph(graph, scenario), [graph, scenario]);
 
   const summary = useMemo(() => (impact ? summarize(impact) : null), [impact]);
   const directCount = useMemo(
     () => (impact ? graph.links.filter((l) => (typeof l.target === "object" ? l.target.id : l.target) === impact.root).length : 0),
     [impact, graph]
   );
-  const advice = useMemo(() => (impact ? mitigations(graph, impact, 6) : []), [impact, graph]);
+
+  // For each Uncertain result: which link(s) on its path are inferred.
+  const whyUncertain = useMemo(() => {
+    if (!impact) return [];
+    const out = [];
+    for (const [id, info] of Object.entries(impact.affected)) {
+      if (info.level !== LEVELS.UNCERTAIN) continue;
+      const bad = [];
+      for (let i = 0; i + 1 < info.path.length; i++) {
+        const provider = info.path[i];
+        const consumer = info.path[i + 1];
+        const cands = sg.links.filter((l) => {
+          const s = typeof l.source === "object" ? l.source.id : l.source;
+          const t = typeof l.target === "object" ? l.target.id : l.target;
+          return s === consumer && t === provider && (i > 0 || firstHopMatches(l, impact.changeType));
+        });
+        const weak = cands.find((l) => edgeLevel(l) === LEVELS.UNCERTAIN);
+        if (weak) bad.push({ provider, consumer, reason: weak.unsureReason || "inferred, not confirmed" });
+      }
+      out.push({ id, distance: info.distance, bad });
+    }
+    return out.sort((a, b) => a.distance - b.distance);
+  }, [impact, sg]);
+  const advice = useMemo(() => (impact ? mitigations(sg, impact, 6) : []), [impact, sg]);
   const nameOf = (id) => {
     const n = graph.nodes.find((x) => x.id === id);
     return n ? n.name || n.id : id;
@@ -45,7 +72,7 @@ export default function WhatIfBox({ graph, impact, onRun, onClear }) {
       type = ch.type;
     }
     if (!comp) return;
-    onRun(blastRadius(graph, comp, type));
+    onRun(blastRadius(sg, comp, type));
   };
 
   const box = { border: "1px solid #ddd", borderRadius: 8, padding: 12, marginBottom: 12, background: "#fafafa" };
@@ -87,6 +114,22 @@ export default function WhatIfBox({ graph, impact, onRun, onClear }) {
           </select>
         </>
       )}
+      <label style={{ display: "block", fontSize: 12, color: "#555", marginBottom: 2 }}>Scenario for inferred links</label>
+      <select
+        style={sel}
+        value={scenario}
+        onChange={(e) => {
+          const v = e.target.value;
+          setScenario(v);
+          if (impact) onRun(blastRadius(scenarioGraph(graph, v), impact.root, impact.changeType));
+        }}
+      >
+        {SCENARIOS.map((x) => (
+          <option key={x.id} value={x.id}>
+            {x.label}
+          </option>
+        ))}
+      </select>
       <button onClick={run} style={{ marginRight: 8 }}>
         Run what-if
       </button>
@@ -118,7 +161,9 @@ export default function WhatIfBox({ graph, impact, onRun, onClear }) {
           )}
           {summary.total === 0 && (
             <p style={{ margin: "6px 0" }}>
-              {directCount === 0
+              {scenario === "confirmed"
+                ? `Nothing is reached through confirmed links only. Any exposure of ${nameOf(impact.root)} comes from inferred links (switch the scenario back to "As mapped" to see it).`
+                : directCount === 0
                 ? `No service depends on ${nameOf(impact.root)}, so this change reaches nobody.`
                 : `${nameOf(impact.root)} has ${directCount} direct ${
                     directCount === 1 ? "dependent" : "dependents"
@@ -126,6 +171,28 @@ export default function WhatIfBox({ graph, impact, onRun, onClear }) {
               That means safe on the current map, not risk-free: inferred links could hide more.
             </p>
           )}
+          {scenario !== "mapped" && (
+            <p style={{ margin: "6px 0", fontSize: 12, color: "#666" }}>
+              Scenario: {scenario === "confirmed" ? "inferred links are ignored, so this is the minimum that is certain." : "every inferred link is treated as a real hard dependency, so this is the maximum."}
+            </p>
+          )}
+          {whyUncertain.length > 0 && (
+            <details style={{ margin: "6px 0", fontSize: 13 }}>
+              <summary style={{ cursor: "pointer" }}>Why uncertain ({whyUncertain.length})</summary>
+              <ul style={{ paddingLeft: 18, margin: "6px 0" }}>
+                {whyUncertain.slice(0, 12).map((w) => (
+                  <li key={w.id} style={{ marginBottom: 4 }}>
+                    <b>{nameOf(w.id)}</b>:{" "}
+                    {w.bad.length > 0
+                      ? w.bad.map((x) => nameOf(x.consumer) + " -> " + nameOf(x.provider)).join(", ") + " is inferred, not confirmed."
+                      : "the path includes a link of unknown strength."}
+                  </li>
+                ))}
+                {whyUncertain.length > 12 && <li>and {whyUncertain.length - 12} more</li>}
+              </ul>
+            </details>
+          )}
+          {isPs04 && <RulesApplied graph={sg} impact={impact} nameOf={nameOf} />}
           <p style={{ margin: "6px 0", fontSize: 12, color: "#666" }}>
             Click any dot on the map to see its path, links and how it is exposed.
           </p>

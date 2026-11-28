@@ -1,74 +1,118 @@
 # Before It Breaks
 
-A weather forecast for changes: say "I'm about to change X" and see what else could break, how badly, and how sure we are, before anything ships.
+**Live demo:** https://24hackthon-frontend.vercel.app/
 
-Built for InnoVedam 2026 (28-29 Nov), problem statement PS04 / Before It Breaks.
+Before you change a piece of software, find out what else it could break.
 
-## What it does
+Built for InnoVedam 2026 (28-29 Nov), problem statement PS04.
 
-1. **Maps dependencies.** 60 services, 107 typed links (API, Data, Event, Auth) from the official PS04 dataset, plus a code scanner (madge) that maps a real JS codebase.
-2. **Runs what-if.** Pick one of the 36 practice change scenarios, or any component + change type (Unavailable, API/Data/Event/Auth/Schema incompatible). The map lights up with everything exposed, direct and indirect.
-3. **Scores risk with the official rules.** Hard confirmed link = High, soft confirmed link = Degraded, inferred or unknown link = Uncertain. Path risk is the weakest link; the strongest path wins; cycles terminate (rules R1-R6 in `data/ps04/`). Exposure is split into direct (1 hop) and indirect (2+ hops).
-4. **Stays honest about uncertainty.** Inferred links, unknown-strength links and links with no telemetry behind them are dashed on the map and flagged "unsure" with the reason. Confidence decays along a path, and results that pass through unsure links say so. The tool never turns a guess into a fact.
-5. **Advises before you ship.** Fix advice is templated per link type and change type: contract tests for API links, migration and backfill tests for Data, dual-publish or replay for Event, token-compat windows for Auth, plus inferred links to confirm by hand and telemetry hot spots.
-6. **Validates itself.** `npm run validate` checks the engine against the rules sheet: propagation direction, weakest-link path risk, change-type filtering, cycle termination, all 36 practice changes, and a 360-run unseen-change drill.
-7. **Tracks the evolving architecture.** Every rescan (either dataset) is diffed against the previous one: the header note says exactly what moved ("+1 link: shipping.js -> db.js") and the last 20 scans are kept in `data/scan-history.json`. Edit the sample app, re-run `npm run parse`, refresh: the map and the change note update together.
+## The idea in one minute
 
-## Datasets
+Software is made of many services. Many of them depend on each other. If you change one, the ones that depend on it can break.
 
-- **Services map (default):** the official PS04 workbook (`data/ps04/PS04_Before_It_Breaks.xlsx`), parsed to JSON. Components carry domain, type, criticality tier, owner and version; links carry contract type, strength, evidence and telemetry (call volume, failure rate, latency).
-- **Sample app:** `sample-app/` is a small JS app with 3 planted breakages. The scanner reads its imports and flags dynamic `require()` as unsure. Switch datasets in the header.
-- **Manual links:** when automatic discovery cannot see a relationship, add it by hand in `data/ps04/manual-links.json` (one per entry: consumer, provider, kind, strength, reason) and re-run `npm run parse:ps04`. Declared links are marked as such.
+This tool shows that **before** you ship the change. You pick a service and a kind of change. It lights up everything that could be hurt, how badly, and how sure it is.
 
-## How it works
+## How to use it
 
-```
-data/ps04/*.json ──> backend/ps04.js ──> frontend/public/graph.json ──> map + what-if
-sample-app/src ────> backend/index.js (madge) ──> frontend/public/sampleapp.json
-                          backend/risk.js (sample-app risk scores)
-frontend/lib/impact.js = the impact engine (rules R1-R6), shared by the UI and the tests
-```
+1. Open the live demo. You see a map. Each dot is a service. Each line is "this one depends on that one".
+2. In the "What if..." box, pick a change (or pick a service and a change type) and click **Run what-if**.
+3. The map colours the affected services:
+   - Red = High risk
+   - Orange = Degraded
+   - Grey = Uncertain (we are not sure)
+4. Click any dot to see its path from the change and how it is exposed.
+5. Read the "Before you ship" list for what to test first.
 
-Impact flows provider to consumer. "Unavailable" hits every first-hop link; "X incompatible" hits only first-hop links of contract type X (Schema counts as Data). After the first hop every contract type is exposed. Results are simulated exposure, not outage predictions.
+A dotted line means we could not confirm that link. The tool says so instead of guessing.
 
-## Setup
+## What you get
+
+- **A map of the dependencies.** 60 services and 107 links from the official PS04 workbook. Dot size shows how critical a service is.
+- **What-if.** All 36 practice changes from the workbook, or any service with any change type.
+- **Direct and indirect.** Direct means one step away. Indirect means further down the chain.
+- **Risk with honesty.** Each result is High, Degraded or Uncertain. 35 of the 107 links are not confirmed, so many results are Uncertain. The tool says that clearly.
+- **Advice.** Short tips on what to test before shipping.
+- **Rescans.** If the code changes, scan again. The header shows what changed and keeps a short history.
+- **Sample app.** Switch to "Sample app" in the header. It scans a small JavaScript app and finds which file imports which.
+
+## Extras in the What-if box
+
+- **Scenario switch.** See the result "As mapped", with "Confirmed links only" (best case), or if "Inferred links are real" (worst case).
+- **Why uncertain.** For each Uncertain result, which link is the unconfirmed one.
+- **PS04 rules applied.** The six workbook rules, in the workbook's words, with the numbers from this run.
+- **Self-check badge.** In the header. It runs every service with every change type through the engine in your browser (360 runs) and checks the basics.
+
+## The PS04 rules we follow
+
+These come from the Rules sheet in `data/ps04/PS04_Before_It_Breaks.xlsx`. In plain words:
+
+- **R1.** Impact travels from the service that is relied on to the ones that rely on it.
+- **R2.** "Unavailable" hits every first link. "Incompatible" hits only links of the matching type (API, Data, Event or Auth).
+- **R3.** After the first step, every link type can pass the impact on.
+- **R4.** Hard and confirmed = High. Soft and confirmed = Degraded. Inferred or unknown = Uncertain.
+- **R5.** A path is only as strong as its weakest link. If there are several paths, the strongest wins. Loops must end.
+- **R6.** Results are simulated risk, not a prediction of an outage.
+
+The rules live in one file, `frontend/lib/impact.js`. The website and the tests both use it.
+
+## Run it yourself
+
+You need Node.js and npm.
 
 ```bash
-# 1. build the maps
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. The maps are already saved in `frontend/public/`, so this is all you need.
+
+To rebuild the maps from the data:
+
+```bash
 cd backend
 npm install
-npm run parse:ps04   # services map  -> frontend/public/graph.json
-npm run parse        # sample app    -> frontend/public/sampleapp.json
-npm run validate     # rules checks + all 36 practice changes + 360-run unseen-change drill
+npm run parse:ps04   # PS04 workbook data -> frontend/public/graph.json
+npm run parse        # sample app scan    -> frontend/public/sampleapp.json
+```
 
-# 2. run the UI
-cd ../frontend
+## Tests
+
+```bash
+cd backend
 npm install
-npm run dev          # open http://localhost:3000
+npm test
 ```
 
-## Demo path
+This runs 8 groups of checks on the engine: direction of impact (R1), weakest link and strongest path (R5), loops end, change-type filtering (R2), the changed service is High, all 36 practice changes, a 360-run drill (every service with every change type), and links without telemetry are flagged unsure.
 
-1. Open the services map. Point out the colours (criticality), the link colours (operation type) and one dashed link (unsure).
-2. Run what-if CH013 (identity-queue, Unavailable, Emergency): 22 components light up; 6 are uncertain because the path crosses inferred links.
-3. Click a lit component: the panel shows its exposure, confidence, and the exact path from the change.
-4. Show the "Before you ship" list: contract tests, links to confirm by hand, telemetry hot spots.
-5. Contrast with CH002 (API incompatible on a component with no API consumers): nothing lights up, and the tool says that means safe, not risk-free.
+## Quick demo script
 
-## Repo structure
+1. Open the map. Point out a dotted line (unsure).
+2. Run CH013 (identity-queue, Unavailable). 22 services are exposed: 1 High, 15 Degraded, 6 Uncertain.
+3. Click a lit dot to show the path from the change.
+4. Show the "Before you ship" list.
+5. Run CH002 (billing-worker, API incompatible). Nothing is exposed. That means safe on this map, not risk-free.
+
+More in `docs/demo-script.md`.
+
+## Folder map
 
 ```
-backend/    ps04.js (dataset -> graph.json), index.js + risk.js (sample app), scanHistory.js (rescan diff + history), validate.mjs
-data/       ps04/ official workbook + parsed JSON; scan-history.json (last 20 scans, both datasets)
-frontend/   Next.js: components/ (Graph, WhatIfBox, DetailPanel, ScanNote), lib/impact.js
-sample-app/ fake company app with planted breakages (code-scan demo)
-docs/       data contract, team plan, demo script
+backend/      scripts: read the workbook, scan the sample app, run the tests
+data/ps04/    the official workbook and the data parsed from it
+data/scan-history.json   the last 20 scans
+frontend/     the website (Next.js). Engine: lib/impact.js
+sample-app/   a small JavaScript app with 3 planted breakages
+docs/         data format, team plan, demo script
 ```
 
 ## Honest limits
 
-- "Schema incompatible" is matched to Data links; the workbook's rule R2 does not name it.
-- Rule R5's "weakest link" uses High > Degraded > Uncertain: a path that crosses an unconfirmed link is at most Uncertain, because we cannot claim a stronger result on a link we cannot confirm.
-- Links with no telemetry in the workbook are treated as unsure, even when their evidence says confirmed.
-- Telemetry is illustrative; failure rates flag hot spots, they do not predict outages.
-- The sample-app scanner sees static imports only; anything dynamic is flagged unsure, never guessed.
+- The workbook rule R2 does not name "Schema incompatible". We treat it as a Data link.
+- A path through an unconfirmed link is at most Uncertain. We do not claim more than we can confirm.
+- Links with no telemetry in the workbook are treated as unsure.
+- Telemetry is sample data from the workbook. It points at hot spots. It does not predict outages.
+- The sample-app scanner reads static imports only. Dynamic ones are flagged unsure.
+- The live site shows the last saved scan. Scanning (`npm run parse`) runs on your own machine.
+- The self-check badge is a quick sanity check in the browser. `npm test` is the full check.

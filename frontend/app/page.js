@@ -5,6 +5,7 @@ import Graph from "../components/Graph";
 import DetailPanel from "../components/DetailPanel";
 import WhatIfBox from "../components/WhatIfBox";
 import ScanNote from "../components/ScanNote";
+import SelfCheck from "../components/SelfCheck";
 
 const EMPTY = { nodes: [], links: [] };
 
@@ -72,6 +73,7 @@ export default function Home() {
           <option value="sampleapp">Sample app (code scan)</option>
         </select>
         <Legend />
+        <SelfCheck graph={graph} />
         <ScanNote graph={graph} />
       </header>
       <div style={{ display: "flex", flex: 1, minHeight: 0 }}>

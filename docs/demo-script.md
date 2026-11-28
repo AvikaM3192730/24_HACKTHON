@@ -4,9 +4,9 @@ Pitch line: "A weather forecast for changes: what could break, how badly, and ho
 
 ## Services map (main demo, PS04 dataset)
 
-1. Open the map. "60 services, 107 dependencies, from the official dataset. Dot colour is criticality, link colour is the operation type: API, Data, Event, Auth."
+1. Open the map. "60 services, 107 dependencies, from the official dataset. Dot size is criticality, link colour is the operation type: API, Data, Event, Auth."
 2. Point at a dashed link: "this one is only inferred. The tool never hides that; it flags it and gives the reason."
-3. What-if: run CH013 (identity-queue, Unavailable, Emergency). "22 components exposed: 1 high, 15 degraded, 6 uncertain. Six results are low confidence because the path crosses inferred links; it says so instead of guessing."
+3. What-if: run CH013 (identity-queue, Unavailable, Planned). "22 components exposed: 1 high, 15 degraded, 6 uncertain. Six results are low confidence because the path crosses inferred links; it says so instead of guessing."
 4. Click a lit component: the panel shows exposure, confidence, distance and the exact path from the change.
 5. "Before you ship": contract tests first, inferred links to confirm by hand, and one link whose telemetry already shows failing calls.
 6. Contrast: CH002 affects nothing. "Safe, not risk-free, because inferred links could hide more."
