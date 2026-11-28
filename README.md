@@ -44,6 +44,17 @@ A dotted line means we could not confirm that link. The tool says so instead of 
 - **PS04 rules applied.** The six workbook rules, in the workbook's words, with the numbers from this run.
 - **Self-check badge.** In the header. It runs every service with every change type through the engine in your browser (360 runs) and checks the basics.
 
+## The dashboard (second front end)
+
+Live: https://before-it-breaks-dashboard.vercel.app/ . Source: the `dashboard/` folder (Vite + React). It runs the same engine and the same 60-service graph.
+
+- **Simple view:** pick a service and a change, press the button, see a plain-English result and a map. A box on the result page, "Go to Advanced view for the full breakdown", opens the Advanced view.
+- **Advanced view:** the 36 workbook changes, the map, "Why is X affected?" and a link check (how many links on the path are confirmed).
+- **Use your own data:** the top-bar button "Use your own data" lets you upload a JSON file, or services and links CSV files, in the same structure as the workbook graph. The file is checked with plain-English errors, then the same engine runs on it. It works in the browser only. Nothing is uploaded or saved. A template can be downloaded in the same box.
+- **Sample data to try it:** `dashboard/sample-data/` has a small made-up e-commerce system (`sample.json`, or `services.csv` + `links.csv` + `changes.csv`) and the expected counts for each change.
+
+Run it: `cd dashboard`, `npm install`, `npm run dev`.
+
 ## The PS04 rules we follow
 
 These come from the Rules sheet in `data/ps04/PS04_Before_It_Breaks.xlsx`. In plain words:
@@ -55,7 +66,7 @@ These come from the Rules sheet in `data/ps04/PS04_Before_It_Breaks.xlsx`. In pl
 - **R5.** A path is only as strong as its weakest link. If there are several paths, the strongest wins. Loops must end.
 - **R6.** Results are simulated risk, not a prediction of an outage.
 
-The rules live in one file, `frontend/lib/impact.js`. The website and the tests both use it.
+The rules live in one file, `frontend/lib/impact.js`. The website and the tests both use it. The dashboard uses an unchanged copy in `dashboard/src/lib/`.
 
 ## Run it yourself
 
@@ -105,6 +116,7 @@ backend/      scripts: read the workbook, scan the sample app, run the tests
 data/ps04/    the official workbook and the data parsed from it
 data/scan-history.json   the last 20 scans
 frontend/     the website (Next.js). Engine: lib/impact.js
+dashboard/    the second front end (Vite + React), with upload and sample-data/
 sample-app/   a small JavaScript app with 3 planted breakages
 docs/         data format, team plan, demo script
 ```
