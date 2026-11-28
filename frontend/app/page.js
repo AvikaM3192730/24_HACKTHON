@@ -27,9 +27,11 @@ function Legend() {
   );
   return (
     <span>
-      {item("#e5484d", "high / tier 0")}
-      {item("#f5a524", "degraded / tier 1")}
-      {item("#46a758", "tier 2")}
+      {item("#b0b6c0", "service (bigger = more critical)")}
+      {item("#4c8dff", "changed / selected")}
+      <span style={{ marginRight: 6, fontSize: 12, color: "#888" }}>after a what-if:</span>
+      {item("#e5484d", "high risk")}
+      {item("#f5a524", "degraded")}
       {item("#8e8e93", "uncertain")}
       {item(null, "dotted = unsure", true)}
     </span>
