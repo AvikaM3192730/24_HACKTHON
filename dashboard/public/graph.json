@@ -1,0 +1,2643 @@
+{
+  "dataset": "ps04",
+  "scannedAt": "2026-11-28T07:44:01.204Z",
+  "scanNote": {
+    "previousScannedAt": "2026-11-28T07:44:00.599Z",
+    "addedNodes": [],
+    "removedNodes": [],
+    "addedLinks": [],
+    "removedLinks": []
+  },
+  "history": [
+    {
+      "at": "2026-11-28T07:44:00.563Z",
+      "dataset": "sampleapp",
+      "nodes": 7,
+      "links": 5,
+      "addedNodes": [],
+      "removedNodes": [],
+      "addedLinks": [],
+      "removedLinks": []
+    },
+    {
+      "at": "2026-11-28T07:44:00.599Z",
+      "dataset": "ps04",
+      "nodes": 60,
+      "links": 107,
+      "addedNodes": [],
+      "removedNodes": [],
+      "addedLinks": [],
+      "removedLinks": []
+    },
+    {
+      "at": "2026-11-28T07:44:01.166Z",
+      "dataset": "sampleapp",
+      "nodes": 8,
+      "links": 6,
+      "addedNodes": [
+        "shipping.js"
+      ],
+      "removedNodes": [],
+      "addedLinks": [
+        "shipping.js->db.js:import"
+      ],
+      "removedLinks": []
+    },
+    {
+      "at": "2026-11-28T07:44:01.204Z",
+      "dataset": "ps04",
+      "nodes": 60,
+      "links": 107,
+      "addedNodes": [],
+      "removedNodes": [],
+      "addedLinks": [],
+      "removedLinks": []
+    }
+  ],
+  "rules": "Impact flows provider -> consumer. High = hard confirmed link, Degraded = soft confirmed link, Uncertain = inferred or unknown. Path risk is the weakest link, strongest path wins. Simulated exposure, not an outage prediction.",
+  "nodes": [
+    {
+      "id": "S001",
+      "name": "identity-gateway",
+      "domain": "Identity",
+      "type": "Gateway",
+      "criticality": "Tier 1",
+      "version": "v4.3",
+      "owner": "Team B",
+      "dependents": 0,
+      "unsure": true,
+      "unsureReason": "1 link(s) on this service are not confirmed: S001 -> S010 (this link is inferred from indirect evidence, not confirmed)"
+    },
+    {
+      "id": "S002",
+      "name": "identity-api",
+      "domain": "Identity",
+      "type": "API",
+      "criticality": "Tier 0",
+      "version": "v3.4",
+      "owner": "Team C",
+      "dependents": 3,
+      "unsure": false
+    },
+    {
+      "id": "S003",
+      "name": "identity-worker",
+      "domain": "Identity",
+      "type": "Worker",
+      "criticality": "Tier 2",
+      "version": "v5.1",
+      "owner": "Team E",
+      "dependents": 0,
+      "unsure": false
+    },
+    {
+      "id": "S004",
+      "name": "identity-database",
+      "domain": "Identity",
+      "type": "Database",
+      "criticality": "Tier 2",
+      "version": "v3.5",
+      "owner": "Team E",
+      "dependents": 24,
+      "unsure": true,
+      "unsureReason": "2 link(s) on this service are not confirmed: S007 -> S004 (this link is inferred from indirect evidence, not confirmed); S009 -> S004 (this link is inferred from indirect evidence, not confirmed)"
+    },
+    {
+      "id": "S005",
+      "name": "identity-cache",
+      "domain": "Identity",
+      "type": "Cache",
+      "criticality": "Tier 1",
+      "version": "v4.7",
+      "owner": "Team E",
+      "dependents": 23,
+      "unsure": true,
+      "unsureReason": "1 link(s) on this service are not confirmed: S007 -> S005 (the workbook has no telemetry for this link, so there is no call evidence behind it)"
+    },
+    {
+      "id": "S006",
+      "name": "identity-queue",
+      "domain": "Identity",
+      "type": "Queue",
+      "criticality": "Tier 2",
+      "version": "v1.3",
+      "owner": "Team A",
+      "dependents": 22,
+      "unsure": true,
+      "unsureReason": "1 link(s) on this service are not confirmed: S008 -> S006 (this link is inferred from indirect evidence, not confirmed)"
+    },
+    {
+      "id": "S007",
+      "name": "identity-adapter",
+      "domain": "Identity",
+      "type": "Adapter",
+      "criticality": "Tier 1",
+      "version": "v2.6",
+      "owner": "Team E",
+      "dependents": 19,
+      "unsure": true,
+      "unsureReason": "2 link(s) on this service are not confirmed: S007 -> S004 (this link is inferred from indirect evidence, not confirmed); S007 -> S005 (the workbook has no telemetry for this link, so there is no call evidence behind it)"
+    },
+    {
+      "id": "S008",
+      "name": "identity-scheduler",
+      "domain": "Identity",
+      "type": "Scheduler",
+      "criticality": "Tier 2",
+      "version": "v3.9",
+      "owner": "Team A",
+      "dependents": 0,
+      "unsure": true,
+      "unsureReason": "1 link(s) on this service are not confirmed: S008 -> S006 (this link is inferred from indirect evidence, not confirmed)"
+    },
+    {
+      "id": "S009",
+      "name": "identity-reporting",
+      "domain": "Identity",
+      "type": "Reporting",
+      "criticality": "Tier 1",
+      "version": "v4.7",
+      "owner": "Team F",
+      "dependents": 0,
+      "unsure": true,
+      "unsureReason": "1 link(s) on this service are not confirmed: S009 -> S004 (this link is inferred from indirect evidence, not confirmed)"
+    },
+    {
+      "id": "S010",
+      "name": "identity-policy",
+      "domain": "Identity",
+      "type": "Policy",
+      "criticality": "Tier 0",
+      "version": "v5.5",
+      "owner": "Team D",
+      "dependents": 1,
+      "unsure": true,
+      "unsureReason": "1 link(s) on this service are not confirmed: S001 -> S010 (this link is inferred from indirect evidence, not confirmed)"
+    },
+    {
+      "id": "S011",
+      "name": "commerce-gateway",
+      "domain": "Commerce",
+      "type": "Gateway",
+      "criticality": "Tier 0",
+      "version": "v5.3",
+      "owner": "Team E",
+      "dependents": 0,
+      "unsure": true,
+      "unsureReason": "1 link(s) on this service are not confirmed: S011 -> S017 (this link is inferred from indirect evidence, not confirmed)"
+    },
+    {
+      "id": "S012",
+      "name": "commerce-api",
+      "domain": "Commerce",
+      "type": "API",
+      "criticality": "Tier 2",
+      "version": "v4.2",
+      "owner": "Team F",
+      "dependents": 6,
+      "unsure": true,
+      "unsureReason": "3 link(s) on this service are not confirmed: S012 -> S016 (this link is inferred from indirect evidence, not confirmed); S012 -> S020 (the strength of this link is unknown); S042 -> S012 (the strength of this link is unknown)"
+    },
+    {
+      "id": "S013",
+      "name": "commerce-worker",
+      "domain": "Commerce",
+      "type": "Worker",
+      "criticality": "Tier 1",
+      "version": "v3.1",
+      "owner": "Team A",
+      "dependents": 0,
+      "unsure": true,
+      "unsureReason": "1 link(s) on this service are not confirmed: S013 -> S020 (the strength of this link is unknown)"
+    },
+    {
+      "id": "S014",
+      "name": "commerce-database",
+      "domain": "Commerce",
+      "type": "Database",
+      "criticality": "Tier 0",
+      "version": "v3.6",
+      "owner": "Team E",
+      "dependents": 18,
+      "unsure": false
+    },
+    {
+      "id": "S015",
+      "name": "commerce-cache",
+      "domain": "Commerce",
+      "type": "Cache",
+      "criticality": "Tier 2",
+      "version": "v3.3",
+      "owner": "Team D",
+      "dependents": 7,
+      "unsure": false
+    },
+    {
+      "id": "S016",
+      "name": "commerce-queue",
+      "domain": "Commerce",
+      "type": "Queue",
+      "criticality": "Tier 2",
+      "version": "v3.9",
+      "owner": "Team C",
+      "dependents": 19,
+      "unsure": true,
+      "unsureReason": "2 link(s) on this service are not confirmed: S012 -> S016 (this link is inferred from indirect evidence, not confirmed); S019 -> S016 (this link is inferred from indirect evidence, not confirmed; the strength of this link is unknown)"
+    },
+    {
+      "id": "S017",
+      "name": "commerce-adapter",
+      "domain": "Commerce",
+      "type": "Adapter",
+      "criticality": "Tier 0",
+      "version": "v4.4",
+      "owner": "Team A",
+      "dependents": 17,
+      "unsure": true,
+      "unsureReason": "4 link(s) on this service are not confirmed: S011 -> S017 (this link is inferred from indirect evidence, not confirmed); S017 -> S020 (this link is inferred from indirect evidence, not confirmed); S018 -> S017 (this link is inferred from indirect evidence, not confirmed); S052 -> S017 (the strength of this link is unknown)"
+    },
+    {
+      "id": "S018",
+      "name": "commerce-scheduler",
+      "domain": "Commerce",
+      "type": "Scheduler",
+      "criticality": "Tier 2",
+      "version": "v1.0",
+      "owner": "Team F",
+      "dependents": 0,
+      "unsure": true,
+      "unsureReason": "2 link(s) on this service are not confirmed: S018 -> S017 (this link is inferred from indirect evidence, not confirmed); S018 -> S020 (this link is inferred from indirect evidence, not confirmed)"
+    },
+    {
+      "id": "S019",
+      "name": "commerce-reporting",
+      "domain": "Commerce",
+      "type": "Reporting",
+      "criticality": "Tier 0",
+      "version": "v4.7",
+      "owner": "Team A",
+      "dependents": 0,
+      "unsure": true,
+      "unsureReason": "1 link(s) on this service are not confirmed: S019 -> S016 (this link is inferred from indirect evidence, not confirmed; the strength of this link is unknown)"
+    },
+    {
+      "id": "S020",
+      "name": "commerce-policy",
+      "domain": "Commerce",
+      "type": "Policy",
+      "criticality": "Tier 2",
+      "version": "v4.8",
+      "owner": "Team A",
+      "dependents": 24,
+      "unsure": true,
+      "unsureReason": "5 link(s) on this service are not confirmed: S012 -> S020 (the strength of this link is unknown); S013 -> S020 (the strength of this link is unknown); S017 -> S020 (this link is inferred from indirect evidence, not confirmed); S018 -> S020 (this link is inferred from indirect evidence, not confirmed); S029 -> S020 (the strength of this link is unknown)"
+    },
+    {
+      "id": "S021",
+      "name": "fulfillment-gateway",
+      "domain": "Fulfillment",
+      "type": "Gateway",
+      "criticality": "Tier 2",
+      "version": "v4.0",
+      "owner": "Team C",
+      "dependents": 0,
+      "unsure": true,
+      "unsureReason": "1 link(s) on this service are not confirmed: S021 -> S022 (this link is inferred from indirect evidence, not confirmed)"
+    },
+    {
+      "id": "S022",
+      "name": "fulfillment-api",
+      "domain": "Fulfillment",
+      "type": "API",
+      "criticality": "Tier 2",
+      "version": "v1.7",
+      "owner": "Team F",
+      "dependents": 7,
+      "unsure": true,
+      "unsureReason": "4 link(s) on this service are not confirmed: S021 -> S022 (this link is inferred from indirect evidence, not confirmed); S022 -> S025 (this link is inferred from indirect evidence, not confirmed); S022 -> S024 (this link is inferred from indirect evidence, not confirmed); S028 -> S022 (this link is inferred from indirect evidence, not confirmed)"
+    },
+    {
+      "id": "S023",
+      "name": "fulfillment-worker",
+      "domain": "Fulfillment",
+      "type": "Worker",
+      "criticality": "Tier 2",
+      "version": "v4.2",
+      "owner": "Team C",
+      "dependents": 0,
+      "unsure": true,
+      "unsureReason": "1 link(s) on this service are not confirmed: S023 -> S026 (this link is inferred from indirect evidence, not confirmed)"
+    },
+    {
+      "id": "S024",
+      "name": "fulfillment-database",
+      "domain": "Fulfillment",
+      "type": "Database",
+      "criticality": "Tier 0",
+      "version": "v1.8",
+      "owner": "Team F",
+      "dependents": 8,
+      "unsure": true,
+      "unsureReason": "1 link(s) on this service are not confirmed: S022 -> S024 (this link is inferred from indirect evidence, not confirmed)"
+    },
+    {
+      "id": "S025",
+      "name": "fulfillment-cache",
+      "domain": "Fulfillment",
+      "type": "Cache",
+      "criticality": "Tier 0",
+      "version": "v5.2",
+      "owner": "Team D",
+      "dependents": 9,
+      "unsure": true,
+      "unsureReason": "2 link(s) on this service are not confirmed: S022 -> S025 (this link is inferred from indirect evidence, not confirmed); S029 -> S025 (the strength of this link is unknown)"
+    },
+    {
+      "id": "S026",
+      "name": "fulfillment-queue",
+      "domain": "Fulfillment",
+      "type": "Queue",
+      "criticality": "Tier 0",
+      "version": "v2.4",
+      "owner": "Team F",
+      "dependents": 9,
+      "unsure": true,
+      "unsureReason": "1 link(s) on this service are not confirmed: S023 -> S026 (this link is inferred from indirect evidence, not confirmed)"
+    },
+    {
+      "id": "S027",
+      "name": "fulfillment-adapter",
+      "domain": "Fulfillment",
+      "type": "Adapter",
+      "criticality": "Tier 1",
+      "version": "v2.9",
+      "owner": "Team F",
+      "dependents": 3,
+      "unsure": true,
+      "unsureReason": "1 link(s) on this service are not confirmed: S049 -> S027 (the strength of this link is unknown)"
+    },
+    {
+      "id": "S028",
+      "name": "fulfillment-scheduler",
+      "domain": "Fulfillment",
+      "type": "Scheduler",
+      "criticality": "Tier 2",
+      "version": "v1.4",
+      "owner": "Team E",
+      "dependents": 0,
+      "unsure": true,
+      "unsureReason": "1 link(s) on this service are not confirmed: S028 -> S022 (this link is inferred from indirect evidence, not confirmed)"
+    },
+    {
+      "id": "S029",
+      "name": "fulfillment-reporting",
+      "domain": "Fulfillment",
+      "type": "Reporting",
+      "criticality": "Tier 0",
+      "version": "v4.8",
+      "owner": "Team E",
+      "dependents": 0,
+      "unsure": true,
+      "unsureReason": "3 link(s) on this service are not confirmed: S029 -> S025 (the strength of this link is unknown); S029 -> S030 (this link is inferred from indirect evidence, not confirmed); S029 -> S020 (the strength of this link is unknown)"
+    },
+    {
+      "id": "S030",
+      "name": "fulfillment-policy",
+      "domain": "Fulfillment",
+      "type": "Policy",
+      "criticality": "Tier 2",
+      "version": "v1.7",
+      "owner": "Team F",
+      "dependents": 7,
+      "unsure": true,
+      "unsureReason": "1 link(s) on this service are not confirmed: S029 -> S030 (this link is inferred from indirect evidence, not confirmed)"
+    },
+    {
+      "id": "S031",
+      "name": "billing-gateway",
+      "domain": "Billing",
+      "type": "Gateway",
+      "criticality": "Tier 0",
+      "version": "v5.9",
+      "owner": "Team E",
+      "dependents": 0,
+      "unsure": true,
+      "unsureReason": "1 link(s) on this service are not confirmed: S031 -> S040 (this link is inferred from indirect evidence, not confirmed; the strength of this link is unknown)"
+    },
+    {
+      "id": "S032",
+      "name": "billing-api",
+      "domain": "Billing",
+      "type": "API",
+      "criticality": "Tier 1",
+      "version": "v3.2",
+      "owner": "Team B",
+      "dependents": 3,
+      "unsure": true,
+      "unsureReason": "1 link(s) on this service are not confirmed: S032 -> S037 (this link is inferred from indirect evidence, not confirmed)"
+    },
+    {
+      "id": "S033",
+      "name": "billing-worker",
+      "domain": "Billing",
+      "type": "Worker",
+      "criticality": "Tier 0",
+      "version": "v1.6",
+      "owner": "Team F",
+      "dependents": 0,
+      "unsure": false
+    },
+    {
+      "id": "S034",
+      "name": "billing-database",
+      "domain": "Billing",
+      "type": "Database",
+      "criticality": "Tier 0",
+      "version": "v5.6",
+      "owner": "Team C",
+      "dependents": 4,
+      "unsure": false
+    },
+    {
+      "id": "S035",
+      "name": "billing-cache",
+      "domain": "Billing",
+      "type": "Cache",
+      "criticality": "Tier 0",
+      "version": "v4.1",
+      "owner": "Team E",
+      "dependents": 5,
+      "unsure": false
+    },
+    {
+      "id": "S036",
+      "name": "billing-queue",
+      "domain": "Billing",
+      "type": "Queue",
+      "criticality": "Tier 0",
+      "version": "v5.6",
+      "owner": "Team B",
+      "dependents": 1,
+      "unsure": false
+    },
+    {
+      "id": "S037",
+      "name": "billing-adapter",
+      "domain": "Billing",
+      "type": "Adapter",
+      "criticality": "Tier 2",
+      "version": "v4.5",
+      "owner": "Team A",
+      "dependents": 3,
+      "unsure": true,
+      "unsureReason": "2 link(s) on this service are not confirmed: S032 -> S037 (this link is inferred from indirect evidence, not confirmed); S037 -> S040 (this link is inferred from indirect evidence, not confirmed; the strength of this link is unknown)"
+    },
+    {
+      "id": "S038",
+      "name": "billing-scheduler",
+      "domain": "Billing",
+      "type": "Scheduler",
+      "criticality": "Tier 1",
+      "version": "v2.7",
+      "owner": "Team A",
+      "dependents": 0,
+      "unsure": false
+    },
+    {
+      "id": "S039",
+      "name": "billing-reporting",
+      "domain": "Billing",
+      "type": "Reporting",
+      "criticality": "Tier 2",
+      "version": "v2.0",
+      "owner": "Team D",
+      "dependents": 0,
+      "unsure": false
+    },
+    {
+      "id": "S040",
+      "name": "billing-policy",
+      "domain": "Billing",
+      "type": "Policy",
+      "criticality": "Tier 2",
+      "version": "v1.9",
+      "owner": "Team B",
+      "dependents": 5,
+      "unsure": true,
+      "unsureReason": "2 link(s) on this service are not confirmed: S031 -> S040 (this link is inferred from indirect evidence, not confirmed; the strength of this link is unknown); S037 -> S040 (this link is inferred from indirect evidence, not confirmed; the strength of this link is unknown)"
+    },
+    {
+      "id": "S041",
+      "name": "analytics-gateway",
+      "domain": "Analytics",
+      "type": "Gateway",
+      "criticality": "Tier 0",
+      "version": "v1.4",
+      "owner": "Team B",
+      "dependents": 0,
+      "unsure": true,
+      "unsureReason": "1 link(s) on this service are not confirmed: S041 -> S044 (this link is inferred from indirect evidence, not confirmed)"
+    },
+    {
+      "id": "S042",
+      "name": "analytics-api",
+      "domain": "Analytics",
+      "type": "API",
+      "criticality": "Tier 1",
+      "version": "v4.4",
+      "owner": "Team B",
+      "dependents": 5,
+      "unsure": true,
+      "unsureReason": "1 link(s) on this service are not confirmed: S042 -> S012 (the strength of this link is unknown)"
+    },
+    {
+      "id": "S043",
+      "name": "analytics-worker",
+      "domain": "Analytics",
+      "type": "Worker",
+      "criticality": "Tier 2",
+      "version": "v4.4",
+      "owner": "Team E",
+      "dependents": 0,
+      "unsure": false
+    },
+    {
+      "id": "S044",
+      "name": "analytics-database",
+      "domain": "Analytics",
+      "type": "Database",
+      "criticality": "Tier 1",
+      "version": "v5.1",
+      "owner": "Team C",
+      "dependents": 6,
+      "unsure": true,
+      "unsureReason": "4 link(s) on this service are not confirmed: S041 -> S044 (this link is inferred from indirect evidence, not confirmed); S047 -> S044 (this link is inferred from indirect evidence, not confirmed); S048 -> S044 (this link is inferred from indirect evidence, not confirmed); S049 -> S044 (the strength of this link is unknown)"
+    },
+    {
+      "id": "S045",
+      "name": "analytics-cache",
+      "domain": "Analytics",
+      "type": "Cache",
+      "criticality": "Tier 2",
+      "version": "v2.2",
+      "owner": "Team D",
+      "dependents": 2,
+      "unsure": false
+    },
+    {
+      "id": "S046",
+      "name": "analytics-queue",
+      "domain": "Analytics",
+      "type": "Queue",
+      "criticality": "Tier 2",
+      "version": "v1.6",
+      "owner": "Team A",
+      "dependents": 5,
+      "unsure": false
+    },
+    {
+      "id": "S047",
+      "name": "analytics-adapter",
+      "domain": "Analytics",
+      "type": "Adapter",
+      "criticality": "Tier 1",
+      "version": "v4.4",
+      "owner": "Team F",
+      "dependents": 5,
+      "unsure": true,
+      "unsureReason": "1 link(s) on this service are not confirmed: S047 -> S044 (this link is inferred from indirect evidence, not confirmed)"
+    },
+    {
+      "id": "S048",
+      "name": "analytics-scheduler",
+      "domain": "Analytics",
+      "type": "Scheduler",
+      "criticality": "Tier 1",
+      "version": "v3.1",
+      "owner": "Team A",
+      "dependents": 0,
+      "unsure": true,
+      "unsureReason": "1 link(s) on this service are not confirmed: S048 -> S044 (this link is inferred from indirect evidence, not confirmed)"
+    },
+    {
+      "id": "S049",
+      "name": "analytics-reporting",
+      "domain": "Analytics",
+      "type": "Reporting",
+      "criticality": "Tier 2",
+      "version": "v5.9",
+      "owner": "Team D",
+      "dependents": 0,
+      "unsure": true,
+      "unsureReason": "2 link(s) on this service are not confirmed: S049 -> S044 (the strength of this link is unknown); S049 -> S027 (the strength of this link is unknown)"
+    },
+    {
+      "id": "S050",
+      "name": "analytics-policy",
+      "domain": "Analytics",
+      "type": "Policy",
+      "criticality": "Tier 0",
+      "version": "v4.4",
+      "owner": "Team D",
+      "dependents": 5,
+      "unsure": false
+    },
+    {
+      "id": "S051",
+      "name": "platform-gateway",
+      "domain": "Platform",
+      "type": "Gateway",
+      "criticality": "Tier 0",
+      "version": "v2.3",
+      "owner": "Team F",
+      "dependents": 0,
+      "unsure": false
+    },
+    {
+      "id": "S052",
+      "name": "platform-api",
+      "domain": "Platform",
+      "type": "API",
+      "criticality": "Tier 2",
+      "version": "v3.9",
+      "owner": "Team D",
+      "dependents": 3,
+      "unsure": true,
+      "unsureReason": "3 link(s) on this service are not confirmed: S052 -> S060 (the strength of this link is unknown); S052 -> S017 (the strength of this link is unknown); S057 -> S052 (this link is inferred from indirect evidence, not confirmed)"
+    },
+    {
+      "id": "S053",
+      "name": "platform-worker",
+      "domain": "Platform",
+      "type": "Worker",
+      "criticality": "Tier 1",
+      "version": "v4.4",
+      "owner": "Team C",
+      "dependents": 0,
+      "unsure": true,
+      "unsureReason": "1 link(s) on this service are not confirmed: S053 -> S056 (the workbook has no telemetry for this link, so there is no call evidence behind it)"
+    },
+    {
+      "id": "S054",
+      "name": "platform-database",
+      "domain": "Platform",
+      "type": "Database",
+      "criticality": "Tier 2",
+      "version": "v3.7",
+      "owner": "Team D",
+      "dependents": 5,
+      "unsure": false
+    },
+    {
+      "id": "S055",
+      "name": "platform-cache",
+      "domain": "Platform",
+      "type": "Cache",
+      "criticality": "Tier 1",
+      "version": "v4.8",
+      "owner": "Team F",
+      "dependents": 5,
+      "unsure": false
+    },
+    {
+      "id": "S056",
+      "name": "platform-queue",
+      "domain": "Platform",
+      "type": "Queue",
+      "criticality": "Tier 1",
+      "version": "v5.9",
+      "owner": "Team A",
+      "dependents": 2,
+      "unsure": true,
+      "unsureReason": "2 link(s) on this service are not confirmed: S053 -> S056 (the workbook has no telemetry for this link, so there is no call evidence behind it); S057 -> S056 (this link is inferred from indirect evidence, not confirmed)"
+    },
+    {
+      "id": "S057",
+      "name": "platform-adapter",
+      "domain": "Platform",
+      "type": "Adapter",
+      "criticality": "Tier 0",
+      "version": "v5.2",
+      "owner": "Team D",
+      "dependents": 0,
+      "unsure": true,
+      "unsureReason": "2 link(s) on this service are not confirmed: S057 -> S056 (this link is inferred from indirect evidence, not confirmed); S057 -> S052 (this link is inferred from indirect evidence, not confirmed)"
+    },
+    {
+      "id": "S058",
+      "name": "platform-scheduler",
+      "domain": "Platform",
+      "type": "Scheduler",
+      "criticality": "Tier 1",
+      "version": "v4.9",
+      "owner": "Team A",
+      "dependents": 0,
+      "unsure": false
+    },
+    {
+      "id": "S059",
+      "name": "platform-reporting",
+      "domain": "Platform",
+      "type": "Reporting",
+      "criticality": "Tier 2",
+      "version": "v4.6",
+      "owner": "Team C",
+      "dependents": 0,
+      "unsure": false
+    },
+    {
+      "id": "S060",
+      "name": "platform-policy",
+      "domain": "Platform",
+      "type": "Policy",
+      "criticality": "Tier 2",
+      "version": "v5.5",
+      "owner": "Team A",
+      "dependents": 5,
+      "unsure": true,
+      "unsureReason": "1 link(s) on this service are not confirmed: S052 -> S060 (the strength of this link is unknown)"
+    }
+  ],
+  "links": [
+    {
+      "source": "S001",
+      "target": "S010",
+      "kind": "Event",
+      "strength": "Hard",
+      "evidence": "Inferred",
+      "unsure": true,
+      "unsureReason": "this link is inferred from indirect evidence, not confirmed",
+      "telemetry": {
+        "calls": 1641,
+        "observations": 9,
+        "errorRate": 0.889,
+        "avgLatencyMs": 305,
+        "lastSeen": "2026-09-27 15:06:00"
+      }
+    },
+    {
+      "source": "S001",
+      "target": "S006",
+      "kind": "Data",
+      "strength": "Soft",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 535,
+        "observations": 2,
+        "errorRate": 0.5,
+        "avgLatencyMs": 568,
+        "lastSeen": "2026-08-07 01:29:00"
+      }
+    },
+    {
+      "source": "S001",
+      "target": "S002",
+      "kind": "Data",
+      "strength": "Soft",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1069,
+        "observations": 3,
+        "errorRate": 0.333,
+        "avgLatencyMs": 221,
+        "lastSeen": "2026-10-24 13:58:00"
+      }
+    },
+    {
+      "source": "S002",
+      "target": "S005",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1218,
+        "observations": 7,
+        "errorRate": 0.857,
+        "avgLatencyMs": 521,
+        "lastSeen": "2026-10-24 19:44:00"
+      }
+    },
+    {
+      "source": "S002",
+      "target": "S004",
+      "kind": "Auth",
+      "strength": "Soft",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 2160,
+        "observations": 7,
+        "errorRate": 0.429,
+        "avgLatencyMs": 434,
+        "lastSeen": "2026-10-26 10:07:00"
+      }
+    },
+    {
+      "source": "S003",
+      "target": "S005",
+      "kind": "Data",
+      "strength": "Soft",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1102,
+        "observations": 6,
+        "errorRate": 0.833,
+        "avgLatencyMs": 448,
+        "lastSeen": "2026-10-21 19:11:00"
+      }
+    },
+    {
+      "source": "S003",
+      "target": "S002",
+      "kind": "Event",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1369,
+        "observations": 5,
+        "errorRate": 0.8,
+        "avgLatencyMs": 414,
+        "lastSeen": "2026-10-29 21:05:00"
+      }
+    },
+    {
+      "source": "S007",
+      "target": "S006",
+      "kind": "Event",
+      "strength": "Soft",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1224,
+        "observations": 7,
+        "errorRate": 0.857,
+        "avgLatencyMs": 369,
+        "lastSeen": "2026-10-28 18:30:00"
+      }
+    },
+    {
+      "source": "S007",
+      "target": "S004",
+      "kind": "Auth",
+      "strength": "Soft",
+      "evidence": "Inferred",
+      "unsure": true,
+      "unsureReason": "this link is inferred from indirect evidence, not confirmed",
+      "telemetry": {
+        "calls": 1176,
+        "observations": 6,
+        "errorRate": 0.833,
+        "avgLatencyMs": 287,
+        "lastSeen": "2026-10-26 23:46:00"
+      }
+    },
+    {
+      "source": "S007",
+      "target": "S005",
+      "kind": "Data",
+      "strength": "Hard",
+      "evidence": "Confirmed",
+      "unsure": true,
+      "unsureReason": "the workbook has no telemetry for this link, so there is no call evidence behind it"
+    },
+    {
+      "source": "S008",
+      "target": "S006",
+      "kind": "Data",
+      "strength": "Hard",
+      "evidence": "Inferred",
+      "unsure": true,
+      "unsureReason": "this link is inferred from indirect evidence, not confirmed",
+      "telemetry": {
+        "calls": 1325,
+        "observations": 6,
+        "errorRate": 0.833,
+        "avgLatencyMs": 401,
+        "lastSeen": "2026-10-23 07:30:00"
+      }
+    },
+    {
+      "source": "S008",
+      "target": "S004",
+      "kind": "Auth",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 2100,
+        "observations": 6,
+        "errorRate": 0.667,
+        "avgLatencyMs": 482,
+        "lastSeen": "2026-10-25 11:30:00"
+      }
+    },
+    {
+      "source": "S009",
+      "target": "S006",
+      "kind": "Data",
+      "strength": "Hard",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 739,
+        "observations": 2,
+        "errorRate": 1,
+        "avgLatencyMs": 550,
+        "lastSeen": "2026-10-12 22:58:00"
+      }
+    },
+    {
+      "source": "S009",
+      "target": "S004",
+      "kind": "API",
+      "strength": "Soft",
+      "evidence": "Inferred",
+      "unsure": true,
+      "unsureReason": "this link is inferred from indirect evidence, not confirmed",
+      "telemetry": {
+        "calls": 1141,
+        "observations": 4,
+        "errorRate": 0.25,
+        "avgLatencyMs": 484,
+        "lastSeen": "2026-10-03 00:52:00"
+      }
+    },
+    {
+      "source": "S009",
+      "target": "S007",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1217,
+        "observations": 5,
+        "errorRate": 0.6,
+        "avgLatencyMs": 430,
+        "lastSeen": "2026-09-08 16:09:00"
+      }
+    },
+    {
+      "source": "S011",
+      "target": "S016",
+      "kind": "Event",
+      "strength": "Hard",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 2437,
+        "observations": 9,
+        "errorRate": 0.333,
+        "avgLatencyMs": 330,
+        "lastSeen": "2026-10-29 15:05:00"
+      }
+    },
+    {
+      "source": "S011",
+      "target": "S017",
+      "kind": "Event",
+      "strength": "Hard",
+      "evidence": "Inferred",
+      "unsure": true,
+      "unsureReason": "this link is inferred from indirect evidence, not confirmed",
+      "telemetry": {
+        "calls": 973,
+        "observations": 6,
+        "errorRate": 0.5,
+        "avgLatencyMs": 684,
+        "lastSeen": "2026-10-06 05:37:00"
+      }
+    },
+    {
+      "source": "S011",
+      "target": "S007",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1393,
+        "observations": 5,
+        "errorRate": 0.6,
+        "avgLatencyMs": 470,
+        "lastSeen": "2026-10-26 08:39:00"
+      }
+    },
+    {
+      "source": "S012",
+      "target": "S015",
+      "kind": "Data",
+      "strength": "Hard",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 2067,
+        "observations": 9,
+        "errorRate": 0.556,
+        "avgLatencyMs": 318,
+        "lastSeen": "2026-10-28 14:49:00"
+      }
+    },
+    {
+      "source": "S012",
+      "target": "S017",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 759,
+        "observations": 6,
+        "errorRate": 0.833,
+        "avgLatencyMs": 454,
+        "lastSeen": "2026-10-25 06:33:00"
+      }
+    },
+    {
+      "source": "S012",
+      "target": "S016",
+      "kind": "Auth",
+      "strength": "Hard",
+      "evidence": "Inferred",
+      "unsure": true,
+      "unsureReason": "this link is inferred from indirect evidence, not confirmed",
+      "telemetry": {
+        "calls": 1626,
+        "observations": 4,
+        "errorRate": 0.5,
+        "avgLatencyMs": 383,
+        "lastSeen": "2026-09-24 03:21:00"
+      }
+    },
+    {
+      "source": "S012",
+      "target": "S020",
+      "kind": "API",
+      "strength": "Unknown",
+      "evidence": "Observed",
+      "unsure": true,
+      "unsureReason": "the strength of this link is unknown",
+      "telemetry": {
+        "calls": 91,
+        "observations": 3,
+        "errorRate": 0.667,
+        "avgLatencyMs": 283,
+        "lastSeen": "2026-09-28 01:03:00"
+      }
+    },
+    {
+      "source": "S013",
+      "target": "S020",
+      "kind": "Data",
+      "strength": "Unknown",
+      "evidence": "Confirmed",
+      "unsure": true,
+      "unsureReason": "the strength of this link is unknown",
+      "telemetry": {
+        "calls": 1879,
+        "observations": 7,
+        "errorRate": 0.857,
+        "avgLatencyMs": 399,
+        "lastSeen": "2026-10-12 07:57:00"
+      }
+    },
+    {
+      "source": "S013",
+      "target": "S014",
+      "kind": "Event",
+      "strength": "Soft",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 901,
+        "observations": 4,
+        "errorRate": 0.5,
+        "avgLatencyMs": 416,
+        "lastSeen": "2026-10-15 17:36:00"
+      }
+    },
+    {
+      "source": "S013",
+      "target": "S012",
+      "kind": "API",
+      "strength": "Soft",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 2633,
+        "observations": 8,
+        "errorRate": 0.75,
+        "avgLatencyMs": 379,
+        "lastSeen": "2026-10-22 13:06:00"
+      }
+    },
+    {
+      "source": "S017",
+      "target": "S016",
+      "kind": "Event",
+      "strength": "Soft",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1393,
+        "observations": 6,
+        "errorRate": 0.5,
+        "avgLatencyMs": 316,
+        "lastSeen": "2026-10-28 11:14:00"
+      }
+    },
+    {
+      "source": "S017",
+      "target": "S020",
+      "kind": "Event",
+      "strength": "Hard",
+      "evidence": "Inferred",
+      "unsure": true,
+      "unsureReason": "this link is inferred from indirect evidence, not confirmed",
+      "telemetry": {
+        "calls": 875,
+        "observations": 5,
+        "errorRate": 0.8,
+        "avgLatencyMs": 456,
+        "lastSeen": "2026-10-18 00:38:00"
+      }
+    },
+    {
+      "source": "S017",
+      "target": "S014",
+      "kind": "Auth",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1188,
+        "observations": 6,
+        "errorRate": 0.5,
+        "avgLatencyMs": 406,
+        "lastSeen": "2026-10-25 02:25:00"
+      }
+    },
+    {
+      "source": "S017",
+      "target": "S007",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 2072,
+        "observations": 10,
+        "errorRate": 0.7,
+        "avgLatencyMs": 485,
+        "lastSeen": "2026-10-24 17:56:00"
+      }
+    },
+    {
+      "source": "S018",
+      "target": "S017",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Inferred",
+      "unsure": true,
+      "unsureReason": "this link is inferred from indirect evidence, not confirmed",
+      "telemetry": {
+        "calls": 1236,
+        "observations": 6,
+        "errorRate": 0.5,
+        "avgLatencyMs": 313,
+        "lastSeen": "2026-09-10 22:04:00"
+      }
+    },
+    {
+      "source": "S018",
+      "target": "S020",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Inferred",
+      "unsure": true,
+      "unsureReason": "this link is inferred from indirect evidence, not confirmed",
+      "telemetry": {
+        "calls": 939,
+        "observations": 3,
+        "errorRate": 0.667,
+        "avgLatencyMs": 482,
+        "lastSeen": "2026-10-22 13:52:00"
+      }
+    },
+    {
+      "source": "S019",
+      "target": "S016",
+      "kind": "Data",
+      "strength": "Unknown",
+      "evidence": "Inferred",
+      "unsure": true,
+      "unsureReason": "this link is inferred from indirect evidence, not confirmed; the strength of this link is unknown",
+      "telemetry": {
+        "calls": 89,
+        "observations": 1,
+        "errorRate": 1,
+        "avgLatencyMs": 281,
+        "lastSeen": "2026-09-02 09:01:00"
+      }
+    },
+    {
+      "source": "S019",
+      "target": "S020",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1162,
+        "observations": 4,
+        "errorRate": 0.75,
+        "avgLatencyMs": 258,
+        "lastSeen": "2026-10-02 20:34:00"
+      }
+    },
+    {
+      "source": "S019",
+      "target": "S030",
+      "kind": "API",
+      "strength": "Soft",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1045,
+        "observations": 6,
+        "errorRate": 0.333,
+        "avgLatencyMs": 330,
+        "lastSeen": "2026-10-24 06:27:00"
+      }
+    },
+    {
+      "source": "S021",
+      "target": "S022",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Inferred",
+      "unsure": true,
+      "unsureReason": "this link is inferred from indirect evidence, not confirmed",
+      "telemetry": {
+        "calls": 272,
+        "observations": 3,
+        "errorRate": 1,
+        "avgLatencyMs": 551,
+        "lastSeen": "2026-09-13 12:25:00"
+      }
+    },
+    {
+      "source": "S021",
+      "target": "S030",
+      "kind": "Auth",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 3750,
+        "observations": 13,
+        "errorRate": 0.769,
+        "avgLatencyMs": 356,
+        "lastSeen": "2026-10-17 15:31:00"
+      }
+    },
+    {
+      "source": "S021",
+      "target": "S020",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 2221,
+        "observations": 7,
+        "errorRate": 0.714,
+        "avgLatencyMs": 381,
+        "lastSeen": "2026-10-19 22:23:00"
+      }
+    },
+    {
+      "source": "S022",
+      "target": "S026",
+      "kind": "Event",
+      "strength": "Soft",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 2729,
+        "observations": 8,
+        "errorRate": 0.75,
+        "avgLatencyMs": 552,
+        "lastSeen": "2026-10-27 12:42:00"
+      }
+    },
+    {
+      "source": "S022",
+      "target": "S025",
+      "kind": "Event",
+      "strength": "Hard",
+      "evidence": "Inferred",
+      "unsure": true,
+      "unsureReason": "this link is inferred from indirect evidence, not confirmed",
+      "telemetry": {
+        "calls": 1218,
+        "observations": 5,
+        "errorRate": 0.4,
+        "avgLatencyMs": 231,
+        "lastSeen": "2026-10-23 23:54:00"
+      }
+    },
+    {
+      "source": "S022",
+      "target": "S024",
+      "kind": "Auth",
+      "strength": "Hard",
+      "evidence": "Inferred",
+      "unsure": true,
+      "unsureReason": "this link is inferred from indirect evidence, not confirmed",
+      "telemetry": {
+        "calls": 1061,
+        "observations": 4,
+        "errorRate": 0.75,
+        "avgLatencyMs": 473,
+        "lastSeen": "2026-10-13 09:03:00"
+      }
+    },
+    {
+      "source": "S023",
+      "target": "S026",
+      "kind": "Event",
+      "strength": "Hard",
+      "evidence": "Inferred",
+      "unsure": true,
+      "unsureReason": "this link is inferred from indirect evidence, not confirmed",
+      "telemetry": {
+        "calls": 224,
+        "observations": 1,
+        "errorRate": 0,
+        "avgLatencyMs": 297,
+        "lastSeen": "2026-08-30 06:14:00"
+      }
+    },
+    {
+      "source": "S023",
+      "target": "S025",
+      "kind": "Data",
+      "strength": "Soft",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1670,
+        "observations": 7,
+        "errorRate": 0.143,
+        "avgLatencyMs": 555,
+        "lastSeen": "2026-10-26 03:23:00"
+      }
+    },
+    {
+      "source": "S027",
+      "target": "S026",
+      "kind": "API",
+      "strength": "Soft",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 2310,
+        "observations": 10,
+        "errorRate": 1,
+        "avgLatencyMs": 430,
+        "lastSeen": "2026-10-24 21:08:00"
+      }
+    },
+    {
+      "source": "S027",
+      "target": "S022",
+      "kind": "Data",
+      "strength": "Hard",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1105,
+        "observations": 4,
+        "errorRate": 0.75,
+        "avgLatencyMs": 328,
+        "lastSeen": "2026-10-21 16:37:00"
+      }
+    },
+    {
+      "source": "S027",
+      "target": "S024",
+      "kind": "Auth",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1346,
+        "observations": 7,
+        "errorRate": 0.714,
+        "avgLatencyMs": 455,
+        "lastSeen": "2026-10-18 19:24:00"
+      }
+    },
+    {
+      "source": "S027",
+      "target": "S017",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1221,
+        "observations": 6,
+        "errorRate": 1,
+        "avgLatencyMs": 215,
+        "lastSeen": "2026-10-18 15:27:00"
+      }
+    },
+    {
+      "source": "S028",
+      "target": "S022",
+      "kind": "Event",
+      "strength": "Hard",
+      "evidence": "Inferred",
+      "unsure": true,
+      "unsureReason": "this link is inferred from indirect evidence, not confirmed",
+      "telemetry": {
+        "calls": 2873,
+        "observations": 8,
+        "errorRate": 1,
+        "avgLatencyMs": 486,
+        "lastSeen": "2026-10-29 00:55:00"
+      }
+    },
+    {
+      "source": "S028",
+      "target": "S025",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 298,
+        "observations": 2,
+        "errorRate": 0.5,
+        "avgLatencyMs": 543,
+        "lastSeen": "2026-09-05 20:26:00"
+      }
+    },
+    {
+      "source": "S029",
+      "target": "S025",
+      "kind": "Auth",
+      "strength": "Unknown",
+      "evidence": "Observed",
+      "unsure": true,
+      "unsureReason": "the strength of this link is unknown",
+      "telemetry": {
+        "calls": 1271,
+        "observations": 6,
+        "errorRate": 0.833,
+        "avgLatencyMs": 328,
+        "lastSeen": "2026-10-20 23:07:00"
+      }
+    },
+    {
+      "source": "S029",
+      "target": "S022",
+      "kind": "Auth",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 573,
+        "observations": 2,
+        "errorRate": 0,
+        "avgLatencyMs": 263,
+        "lastSeen": "2026-09-16 08:18:00"
+      }
+    },
+    {
+      "source": "S029",
+      "target": "S030",
+      "kind": "Event",
+      "strength": "Hard",
+      "evidence": "Inferred",
+      "unsure": true,
+      "unsureReason": "this link is inferred from indirect evidence, not confirmed",
+      "telemetry": {
+        "calls": 929,
+        "observations": 4,
+        "errorRate": 0.75,
+        "avgLatencyMs": 568,
+        "lastSeen": "2026-10-03 15:05:00"
+      }
+    },
+    {
+      "source": "S029",
+      "target": "S020",
+      "kind": "API",
+      "strength": "Unknown",
+      "evidence": "Observed",
+      "unsure": true,
+      "unsureReason": "the strength of this link is unknown",
+      "telemetry": {
+        "calls": 1239,
+        "observations": 6,
+        "errorRate": 0.5,
+        "avgLatencyMs": 368,
+        "lastSeen": "2026-10-21 20:43:00"
+      }
+    },
+    {
+      "source": "S031",
+      "target": "S035",
+      "kind": "Data",
+      "strength": "Hard",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1977,
+        "observations": 9,
+        "errorRate": 0.556,
+        "avgLatencyMs": 399,
+        "lastSeen": "2026-10-28 09:43:00"
+      }
+    },
+    {
+      "source": "S031",
+      "target": "S040",
+      "kind": "Event",
+      "strength": "Unknown",
+      "evidence": "Inferred",
+      "unsure": true,
+      "unsureReason": "this link is inferred from indirect evidence, not confirmed; the strength of this link is unknown",
+      "telemetry": {
+        "calls": 1214,
+        "observations": 4,
+        "errorRate": 0.75,
+        "avgLatencyMs": 331,
+        "lastSeen": "2026-10-28 12:19:00"
+      }
+    },
+    {
+      "source": "S031",
+      "target": "S027",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1588,
+        "observations": 5,
+        "errorRate": 0.6,
+        "avgLatencyMs": 421,
+        "lastSeen": "2026-10-10 19:40:00"
+      }
+    },
+    {
+      "source": "S032",
+      "target": "S037",
+      "kind": "Auth",
+      "strength": "Hard",
+      "evidence": "Inferred",
+      "unsure": true,
+      "unsureReason": "this link is inferred from indirect evidence, not confirmed",
+      "telemetry": {
+        "calls": 484,
+        "observations": 2,
+        "errorRate": 1,
+        "avgLatencyMs": 504,
+        "lastSeen": "2026-10-22 17:40:00"
+      }
+    },
+    {
+      "source": "S032",
+      "target": "S035",
+      "kind": "Event",
+      "strength": "Hard",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 3193,
+        "observations": 9,
+        "errorRate": 0.778,
+        "avgLatencyMs": 393,
+        "lastSeen": "2026-10-26 22:49:00"
+      }
+    },
+    {
+      "source": "S032",
+      "target": "S034",
+      "kind": "Data",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 553,
+        "observations": 2,
+        "errorRate": 1,
+        "avgLatencyMs": 340,
+        "lastSeen": "2026-10-05 00:12:00"
+      }
+    },
+    {
+      "source": "S032",
+      "target": "S030",
+      "kind": "API",
+      "strength": "Soft",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1826,
+        "observations": 6,
+        "errorRate": 0.5,
+        "avgLatencyMs": 243,
+        "lastSeen": "2026-10-01 02:55:00"
+      }
+    },
+    {
+      "source": "S033",
+      "target": "S036",
+      "kind": "Event",
+      "strength": "Soft",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1352,
+        "observations": 7,
+        "errorRate": 0.714,
+        "avgLatencyMs": 375,
+        "lastSeen": "2026-10-05 16:15:00"
+      }
+    },
+    {
+      "source": "S033",
+      "target": "S035",
+      "kind": "Auth",
+      "strength": "Hard",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1648,
+        "observations": 6,
+        "errorRate": 0.833,
+        "avgLatencyMs": 488,
+        "lastSeen": "2026-10-28 21:09:00"
+      }
+    },
+    {
+      "source": "S037",
+      "target": "S032",
+      "kind": "Auth",
+      "strength": "Soft",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1727,
+        "observations": 9,
+        "errorRate": 0.444,
+        "avgLatencyMs": 459,
+        "lastSeen": "2026-10-16 12:49:00"
+      }
+    },
+    {
+      "source": "S037",
+      "target": "S035",
+      "kind": "Auth",
+      "strength": "Soft",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1646,
+        "observations": 5,
+        "errorRate": 0.8,
+        "avgLatencyMs": 594,
+        "lastSeen": "2026-10-17 06:51:00"
+      }
+    },
+    {
+      "source": "S037",
+      "target": "S040",
+      "kind": "Event",
+      "strength": "Unknown",
+      "evidence": "Inferred",
+      "unsure": true,
+      "unsureReason": "this link is inferred from indirect evidence, not confirmed; the strength of this link is unknown",
+      "telemetry": {
+        "calls": 675,
+        "observations": 3,
+        "errorRate": 0.667,
+        "avgLatencyMs": 680,
+        "lastSeen": "2026-09-27 07:13:00"
+      }
+    },
+    {
+      "source": "S037",
+      "target": "S020",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 2486,
+        "observations": 9,
+        "errorRate": 0.556,
+        "avgLatencyMs": 434,
+        "lastSeen": "2026-10-24 13:24:00"
+      }
+    },
+    {
+      "source": "S038",
+      "target": "S034",
+      "kind": "Auth",
+      "strength": "Hard",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 859,
+        "observations": 4,
+        "errorRate": 0.75,
+        "avgLatencyMs": 431,
+        "lastSeen": "2026-10-28 08:38:00"
+      }
+    },
+    {
+      "source": "S038",
+      "target": "S037",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 806,
+        "observations": 3,
+        "errorRate": 1,
+        "avgLatencyMs": 664,
+        "lastSeen": "2026-10-07 19:10:00"
+      }
+    },
+    {
+      "source": "S038",
+      "target": "S032",
+      "kind": "Auth",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 2236,
+        "observations": 9,
+        "errorRate": 0.667,
+        "avgLatencyMs": 500,
+        "lastSeen": "2026-10-19 09:54:00"
+      }
+    },
+    {
+      "source": "S039",
+      "target": "S040",
+      "kind": "Event",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 2134,
+        "observations": 7,
+        "errorRate": 0.429,
+        "avgLatencyMs": 402,
+        "lastSeen": "2026-10-08 21:14:00"
+      }
+    },
+    {
+      "source": "S039",
+      "target": "S034",
+      "kind": "Event",
+      "strength": "Hard",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 2759,
+        "observations": 11,
+        "errorRate": 0.636,
+        "avgLatencyMs": 257,
+        "lastSeen": "2026-10-25 03:54:00"
+      }
+    },
+    {
+      "source": "S039",
+      "target": "S027",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1005,
+        "observations": 4,
+        "errorRate": 0.5,
+        "avgLatencyMs": 392,
+        "lastSeen": "2026-10-30 01:57:00"
+      }
+    },
+    {
+      "source": "S041",
+      "target": "S044",
+      "kind": "API",
+      "strength": "Soft",
+      "evidence": "Inferred",
+      "unsure": true,
+      "unsureReason": "this link is inferred from indirect evidence, not confirmed",
+      "telemetry": {
+        "calls": 2659,
+        "observations": 10,
+        "errorRate": 0.3,
+        "avgLatencyMs": 403,
+        "lastSeen": "2026-10-28 14:22:00"
+      }
+    },
+    {
+      "source": "S041",
+      "target": "S042",
+      "kind": "Data",
+      "strength": "Hard",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 587,
+        "observations": 3,
+        "errorRate": 1,
+        "avgLatencyMs": 523,
+        "lastSeen": "2026-10-23 16:24:00"
+      }
+    },
+    {
+      "source": "S041",
+      "target": "S046",
+      "kind": "API",
+      "strength": "Soft",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1630,
+        "observations": 7,
+        "errorRate": 0.857,
+        "avgLatencyMs": 528,
+        "lastSeen": "2026-10-24 00:50:00"
+      }
+    },
+    {
+      "source": "S041",
+      "target": "S012",
+      "kind": "API",
+      "strength": "Soft",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 851,
+        "observations": 4,
+        "errorRate": 0.75,
+        "avgLatencyMs": 522,
+        "lastSeen": "2026-10-21 18:50:00"
+      }
+    },
+    {
+      "source": "S042",
+      "target": "S047",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1005,
+        "observations": 5,
+        "errorRate": 0.8,
+        "avgLatencyMs": 485,
+        "lastSeen": "2026-10-02 12:42:00"
+      }
+    },
+    {
+      "source": "S042",
+      "target": "S050",
+      "kind": "Data",
+      "strength": "Soft",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1437,
+        "observations": 6,
+        "errorRate": 0.667,
+        "avgLatencyMs": 337,
+        "lastSeen": "2026-09-15 11:38:00"
+      }
+    },
+    {
+      "source": "S042",
+      "target": "S046",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1551,
+        "observations": 7,
+        "errorRate": 0.571,
+        "avgLatencyMs": 471,
+        "lastSeen": "2026-10-22 00:25:00"
+      }
+    },
+    {
+      "source": "S042",
+      "target": "S012",
+      "kind": "API",
+      "strength": "Unknown",
+      "evidence": "Observed",
+      "unsure": true,
+      "unsureReason": "the strength of this link is unknown",
+      "telemetry": {
+        "calls": 1092,
+        "observations": 3,
+        "errorRate": 1,
+        "avgLatencyMs": 641,
+        "lastSeen": "2026-10-10 14:05:00"
+      }
+    },
+    {
+      "source": "S043",
+      "target": "S047",
+      "kind": "API",
+      "strength": "Soft",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 2030,
+        "observations": 8,
+        "errorRate": 0.75,
+        "avgLatencyMs": 369,
+        "lastSeen": "2026-09-26 17:13:00"
+      }
+    },
+    {
+      "source": "S043",
+      "target": "S044",
+      "kind": "Event",
+      "strength": "Soft",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 761,
+        "observations": 4,
+        "errorRate": 0.5,
+        "avgLatencyMs": 234,
+        "lastSeen": "2026-09-29 21:10:00"
+      }
+    },
+    {
+      "source": "S047",
+      "target": "S042",
+      "kind": "Auth",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 416,
+        "observations": 3,
+        "errorRate": 0.333,
+        "avgLatencyMs": 485,
+        "lastSeen": "2026-10-21 23:36:00"
+      }
+    },
+    {
+      "source": "S047",
+      "target": "S044",
+      "kind": "Event",
+      "strength": "Soft",
+      "evidence": "Inferred",
+      "unsure": true,
+      "unsureReason": "this link is inferred from indirect evidence, not confirmed",
+      "telemetry": {
+        "calls": 1510,
+        "observations": 5,
+        "errorRate": 0.4,
+        "avgLatencyMs": 317,
+        "lastSeen": "2026-10-06 16:10:00"
+      }
+    },
+    {
+      "source": "S047",
+      "target": "S012",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1064,
+        "observations": 4,
+        "errorRate": 0.75,
+        "avgLatencyMs": 370,
+        "lastSeen": "2026-10-15 22:23:00"
+      }
+    },
+    {
+      "source": "S048",
+      "target": "S045",
+      "kind": "Event",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 392,
+        "observations": 4,
+        "errorRate": 0.5,
+        "avgLatencyMs": 354,
+        "lastSeen": "2026-09-30 09:14:00"
+      }
+    },
+    {
+      "source": "S048",
+      "target": "S044",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Inferred",
+      "unsure": true,
+      "unsureReason": "this link is inferred from indirect evidence, not confirmed",
+      "telemetry": {
+        "calls": 1889,
+        "observations": 8,
+        "errorRate": 0.625,
+        "avgLatencyMs": 346,
+        "lastSeen": "2026-09-30 23:46:00"
+      }
+    },
+    {
+      "source": "S049",
+      "target": "S047",
+      "kind": "Event",
+      "strength": "Soft",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 704,
+        "observations": 5,
+        "errorRate": 1,
+        "avgLatencyMs": 330,
+        "lastSeen": "2026-10-29 17:44:00"
+      }
+    },
+    {
+      "source": "S049",
+      "target": "S044",
+      "kind": "API",
+      "strength": "Unknown",
+      "evidence": "Observed",
+      "unsure": true,
+      "unsureReason": "the strength of this link is unknown",
+      "telemetry": {
+        "calls": 1540,
+        "observations": 6,
+        "errorRate": 0.833,
+        "avgLatencyMs": 464,
+        "lastSeen": "2026-10-23 00:27:00"
+      }
+    },
+    {
+      "source": "S049",
+      "target": "S045",
+      "kind": "Auth",
+      "strength": "Hard",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1830,
+        "observations": 8,
+        "errorRate": 0.75,
+        "avgLatencyMs": 383,
+        "lastSeen": "2026-10-28 14:31:00"
+      }
+    },
+    {
+      "source": "S049",
+      "target": "S027",
+      "kind": "API",
+      "strength": "Unknown",
+      "evidence": "Observed",
+      "unsure": true,
+      "unsureReason": "the strength of this link is unknown",
+      "telemetry": {
+        "calls": 801,
+        "observations": 6,
+        "errorRate": 0.5,
+        "avgLatencyMs": 391,
+        "lastSeen": "2026-10-11 06:38:00"
+      }
+    },
+    {
+      "source": "S051",
+      "target": "S055",
+      "kind": "Auth",
+      "strength": "Soft",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1832,
+        "observations": 7,
+        "errorRate": 0.571,
+        "avgLatencyMs": 468,
+        "lastSeen": "2026-10-13 04:55:00"
+      }
+    },
+    {
+      "source": "S051",
+      "target": "S060",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1300,
+        "observations": 5,
+        "errorRate": 0.6,
+        "avgLatencyMs": 464,
+        "lastSeen": "2026-10-04 23:25:00"
+      }
+    },
+    {
+      "source": "S051",
+      "target": "S017",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 3138,
+        "observations": 11,
+        "errorRate": 0.727,
+        "avgLatencyMs": 378,
+        "lastSeen": "2026-10-20 05:23:00"
+      }
+    },
+    {
+      "source": "S052",
+      "target": "S060",
+      "kind": "Auth",
+      "strength": "Unknown",
+      "evidence": "Confirmed",
+      "unsure": true,
+      "unsureReason": "the strength of this link is unknown",
+      "telemetry": {
+        "calls": 559,
+        "observations": 2,
+        "errorRate": 1,
+        "avgLatencyMs": 372,
+        "lastSeen": "2026-10-01 10:04:00"
+      }
+    },
+    {
+      "source": "S052",
+      "target": "S054",
+      "kind": "Data",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 496,
+        "observations": 2,
+        "errorRate": 0.5,
+        "avgLatencyMs": 600,
+        "lastSeen": "2026-09-07 18:10:00"
+      }
+    },
+    {
+      "source": "S052",
+      "target": "S055",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1499,
+        "observations": 5,
+        "errorRate": 0.6,
+        "avgLatencyMs": 452,
+        "lastSeen": "2026-10-04 11:20:00"
+      }
+    },
+    {
+      "source": "S052",
+      "target": "S017",
+      "kind": "API",
+      "strength": "Unknown",
+      "evidence": "Observed",
+      "unsure": true,
+      "unsureReason": "the strength of this link is unknown",
+      "telemetry": {
+        "calls": 885,
+        "observations": 6,
+        "errorRate": 1,
+        "avgLatencyMs": 404,
+        "lastSeen": "2026-10-29 11:14:00"
+      }
+    },
+    {
+      "source": "S053",
+      "target": "S054",
+      "kind": "Auth",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 2528,
+        "observations": 9,
+        "errorRate": 0.667,
+        "avgLatencyMs": 578,
+        "lastSeen": "2026-10-29 06:03:00"
+      }
+    },
+    {
+      "source": "S053",
+      "target": "S056",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Confirmed",
+      "unsure": true,
+      "unsureReason": "the workbook has no telemetry for this link, so there is no call evidence behind it"
+    },
+    {
+      "source": "S057",
+      "target": "S056",
+      "kind": "Data",
+      "strength": "Hard",
+      "evidence": "Inferred",
+      "unsure": true,
+      "unsureReason": "this link is inferred from indirect evidence, not confirmed",
+      "telemetry": {
+        "calls": 1577,
+        "observations": 8,
+        "errorRate": 0.875,
+        "avgLatencyMs": 383,
+        "lastSeen": "2026-10-22 17:16:00"
+      }
+    },
+    {
+      "source": "S057",
+      "target": "S052",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Inferred",
+      "unsure": true,
+      "unsureReason": "this link is inferred from indirect evidence, not confirmed",
+      "telemetry": {
+        "calls": 1168,
+        "observations": 6,
+        "errorRate": 0.667,
+        "avgLatencyMs": 426,
+        "lastSeen": "2026-10-23 13:01:00"
+      }
+    },
+    {
+      "source": "S057",
+      "target": "S002",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 2020,
+        "observations": 6,
+        "errorRate": 0.667,
+        "avgLatencyMs": 453,
+        "lastSeen": "2026-10-16 22:22:00"
+      }
+    },
+    {
+      "source": "S058",
+      "target": "S054",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 2000,
+        "observations": 9,
+        "errorRate": 0.444,
+        "avgLatencyMs": 365,
+        "lastSeen": "2026-10-25 06:21:00"
+      }
+    },
+    {
+      "source": "S058",
+      "target": "S052",
+      "kind": "Data",
+      "strength": "Soft",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 115,
+        "observations": 1,
+        "errorRate": 1,
+        "avgLatencyMs": 498,
+        "lastSeen": "2026-09-24 19:32:00"
+      }
+    },
+    {
+      "source": "S059",
+      "target": "S055",
+      "kind": "Auth",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 1267,
+        "observations": 5,
+        "errorRate": 0.4,
+        "avgLatencyMs": 438,
+        "lastSeen": "2026-10-13 12:20:00"
+      }
+    },
+    {
+      "source": "S059",
+      "target": "S052",
+      "kind": "Event",
+      "strength": "Hard",
+      "evidence": "Confirmed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 2147,
+        "observations": 7,
+        "errorRate": 0.857,
+        "avgLatencyMs": 250,
+        "lastSeen": "2026-10-25 13:32:00"
+      }
+    },
+    {
+      "source": "S059",
+      "target": "S030",
+      "kind": "API",
+      "strength": "Hard",
+      "evidence": "Observed",
+      "unsure": false,
+      "telemetry": {
+        "calls": 824,
+        "observations": 5,
+        "errorRate": 0.6,
+        "avgLatencyMs": 404,
+        "lastSeen": "2026-10-19 16:12:00"
+      }
+    }
+  ],
+  "changes": [
+    {
+      "id": "CH001",
+      "component": "S036",
+      "type": "Unavailable",
+      "urgency": "Planned",
+      "description": "Proposed change to S036: Unavailable."
+    },
+    {
+      "id": "CH002",
+      "component": "S033",
+      "type": "API incompatible",
+      "urgency": "Emergency",
+      "description": "Proposed change to S033: API incompatible."
+    },
+    {
+      "id": "CH003",
+      "component": "S002",
+      "type": "Event incompatible",
+      "urgency": "Planned",
+      "description": "Proposed change to S002: Event incompatible."
+    },
+    {
+      "id": "CH004",
+      "component": "S023",
+      "type": "Auth incompatible",
+      "urgency": "Emergency",
+      "description": "Proposed change to S023: Auth incompatible."
+    },
+    {
+      "id": "CH005",
+      "component": "S057",
+      "type": "Auth incompatible",
+      "urgency": "Emergency",
+      "description": "Proposed change to S057: Auth incompatible."
+    },
+    {
+      "id": "CH006",
+      "component": "S009",
+      "type": "Event incompatible",
+      "urgency": "Emergency",
+      "description": "Proposed change to S009: Event incompatible."
+    },
+    {
+      "id": "CH007",
+      "component": "S002",
+      "type": "Schema incompatible",
+      "urgency": "Planned",
+      "description": "Proposed change to S002: Schema incompatible."
+    },
+    {
+      "id": "CH008",
+      "component": "S001",
+      "type": "Event incompatible",
+      "urgency": "Emergency",
+      "description": "Proposed change to S001: Event incompatible."
+    },
+    {
+      "id": "CH009",
+      "component": "S006",
+      "type": "Event incompatible",
+      "urgency": "Emergency",
+      "description": "Proposed change to S006: Event incompatible."
+    },
+    {
+      "id": "CH010",
+      "component": "S040",
+      "type": "Event incompatible",
+      "urgency": "Emergency",
+      "description": "Proposed change to S040: Event incompatible."
+    },
+    {
+      "id": "CH011",
+      "component": "S026",
+      "type": "Event incompatible",
+      "urgency": "Planned",
+      "description": "Proposed change to S026: Event incompatible."
+    },
+    {
+      "id": "CH012",
+      "component": "S011",
+      "type": "API incompatible",
+      "urgency": "Planned",
+      "description": "Proposed change to S011: API incompatible."
+    },
+    {
+      "id": "CH013",
+      "component": "S006",
+      "type": "Unavailable",
+      "urgency": "Planned",
+      "description": "Proposed change to S006: Unavailable."
+    },
+    {
+      "id": "CH014",
+      "component": "S056",
+      "type": "Event incompatible",
+      "urgency": "Emergency",
+      "description": "Proposed change to S056: Event incompatible."
+    },
+    {
+      "id": "CH015",
+      "component": "S029",
+      "type": "Unavailable",
+      "urgency": "Planned",
+      "description": "Proposed change to S029: Unavailable."
+    },
+    {
+      "id": "CH016",
+      "component": "S058",
+      "type": "Auth incompatible",
+      "urgency": "Emergency",
+      "description": "Proposed change to S058: Auth incompatible."
+    },
+    {
+      "id": "CH017",
+      "component": "S044",
+      "type": "Schema incompatible",
+      "urgency": "Emergency",
+      "description": "Proposed change to S044: Schema incompatible."
+    },
+    {
+      "id": "CH018",
+      "component": "S011",
+      "type": "Unavailable",
+      "urgency": "Emergency",
+      "description": "Proposed change to S011: Unavailable."
+    },
+    {
+      "id": "CH019",
+      "component": "S026",
+      "type": "Auth incompatible",
+      "urgency": "Emergency",
+      "description": "Proposed change to S026: Auth incompatible."
+    },
+    {
+      "id": "CH020",
+      "component": "S045",
+      "type": "Event incompatible",
+      "urgency": "Planned",
+      "description": "Proposed change to S045: Event incompatible."
+    },
+    {
+      "id": "CH021",
+      "component": "S040",
+      "type": "Schema incompatible",
+      "urgency": "Planned",
+      "description": "Proposed change to S040: Schema incompatible."
+    },
+    {
+      "id": "CH022",
+      "component": "S052",
+      "type": "API incompatible",
+      "urgency": "Emergency",
+      "description": "Proposed change to S052: API incompatible."
+    },
+    {
+      "id": "CH023",
+      "component": "S042",
+      "type": "API incompatible",
+      "urgency": "Emergency",
+      "description": "Proposed change to S042: API incompatible."
+    },
+    {
+      "id": "CH024",
+      "component": "S046",
+      "type": "Schema incompatible",
+      "urgency": "Emergency",
+      "description": "Proposed change to S046: Schema incompatible."
+    },
+    {
+      "id": "CH025",
+      "component": "S034",
+      "type": "Event incompatible",
+      "urgency": "Planned",
+      "description": "Proposed change to S034: Event incompatible."
+    },
+    {
+      "id": "CH026",
+      "component": "S060",
+      "type": "API incompatible",
+      "urgency": "Emergency",
+      "description": "Proposed change to S060: API incompatible."
+    },
+    {
+      "id": "CH027",
+      "component": "S060",
+      "type": "Auth incompatible",
+      "urgency": "Planned",
+      "description": "Proposed change to S060: Auth incompatible."
+    },
+    {
+      "id": "CH028",
+      "component": "S059",
+      "type": "Schema incompatible",
+      "urgency": "Emergency",
+      "description": "Proposed change to S059: Schema incompatible."
+    },
+    {
+      "id": "CH029",
+      "component": "S039",
+      "type": "API incompatible",
+      "urgency": "Emergency",
+      "description": "Proposed change to S039: API incompatible."
+    },
+    {
+      "id": "CH030",
+      "component": "S058",
+      "type": "Unavailable",
+      "urgency": "Planned",
+      "description": "Proposed change to S058: Unavailable."
+    },
+    {
+      "id": "CH031",
+      "component": "S024",
+      "type": "Auth incompatible",
+      "urgency": "Emergency",
+      "description": "Proposed change to S024: Auth incompatible."
+    },
+    {
+      "id": "CH032",
+      "component": "S052",
+      "type": "Auth incompatible",
+      "urgency": "Emergency",
+      "description": "Proposed change to S052: Auth incompatible."
+    },
+    {
+      "id": "CH033",
+      "component": "S024",
+      "type": "API incompatible",
+      "urgency": "Planned",
+      "description": "Proposed change to S024: API incompatible."
+    },
+    {
+      "id": "CH034",
+      "component": "S001",
+      "type": "Event incompatible",
+      "urgency": "Emergency",
+      "description": "Proposed change to S001: Event incompatible."
+    },
+    {
+      "id": "CH035",
+      "component": "S011",
+      "type": "Auth incompatible",
+      "urgency": "Planned",
+      "description": "Proposed change to S011: Auth incompatible."
+    },
+    {
+      "id": "CH036",
+      "component": "S034",
+      "type": "Unavailable",
+      "urgency": "Emergency",
+      "description": "Proposed change to S034: Unavailable."
+    }
+  ]
+}
