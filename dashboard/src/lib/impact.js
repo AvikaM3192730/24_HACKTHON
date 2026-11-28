@@ -1,5 +1,5 @@
 // Impact engine for Before It Breaks.
-// One implementation, used by the frontend (what-if box) and by backend/test-ps04.mjs.
+// One implementation, used by the frontend (what-if box) and by backend/validate.mjs.
 // Rules R1-R6 from data/ps04 (the official PS04 workbook):
 //   R1  consumer relies on provider; impact traverses provider -> consumer.
 //   R2  Unavailable hits every first-hop contract type; "X incompatible" hits only
