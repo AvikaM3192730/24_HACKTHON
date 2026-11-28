@@ -1,14 +1,11 @@
 import {
   AlertCircle,
   Download,
-  HelpCircle,
-  Info,
   Moon,
   RefreshCw,
   ShieldAlert,
   Sun,
   Upload,
-  X,
 } from 'lucide-react';
 import type {
   GraphData,
