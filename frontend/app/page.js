@@ -76,6 +76,11 @@ export default function Home() {
         <SelfCheck graph={graph} />
         <ScanNote graph={graph} />
       </header>
+      {graph.dataset === "sampleapp" && (
+        <div style={{ padding: "6px 16px", fontSize: 13, color: "#444", borderBottom: "1px solid #eee" }}>
+          Scanned from real code: {graph.nodes.length} files
+        </div>
+      )}
       <div style={{ display: "flex", flex: 1, minHeight: 0 }}>
         <div style={{ flex: 1, minWidth: 0 }}>
           <Graph graph={graph} selected={selected} impact={impact} onSelect={setSelected} />
