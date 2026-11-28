@@ -133,7 +133,7 @@ export default function Graph({ graph, selected, impact, onSelect }) {
       linkLabel={(l) => {
         const bits = [(l.kind || "link") + " · " + (l.strength || "") + " · " + (l.evidence || "")];
         if (l.unsure) bits.push("unsure: " + (l.unsureReason || "not confirmed"));
-        if (l.telemetry) bits.push("telemetry: " + Math.round(l.telemetry.errorRate * 100) + "% failed calls");
+        if (l.telemetry) bits.push("telemetry: " + Math.round(l.telemetry.errorRate * 100) + "% failed calls (sample data)");
         return bits.filter(Boolean).join(" | ");
       }}
       linkWidth={(l) => (linkIsActive(l) ? 1.6 : 0.7)}
