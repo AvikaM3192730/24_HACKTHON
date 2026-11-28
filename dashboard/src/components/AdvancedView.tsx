@@ -12,7 +12,6 @@ import type {
 import {
   CHANGE_TYPES,
   buildSimpleTrafficSentence,
-  formatPathWords,
 } from '../utils/formatters';
 import { SCENARIOS } from '../adapter.js';
 import { DependencyGraph } from './DependencyGraph';
