@@ -50,6 +50,7 @@ export default function ScanNote({ graph }) {
   return (
     <span style={{ fontSize: 12, color: "#666" }}>
       Scanned {when} · {diff}
+      {graph.dataset !== "ps04" && " · demo-sized: reads JavaScript import statements of the sample app only"}
       {changed.length > 0 && <span>: {changed.join(", ")}</span>}
       {history.length > 1 && (
         <details style={{ display: "inline", position: "relative" }}>
