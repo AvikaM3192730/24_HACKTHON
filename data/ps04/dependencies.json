@@ -1,0 +1,858 @@
+[
+  {
+    "edge_id": "L001",
+    "consumer_id": "S001",
+    "provider_id": "S010",
+    "contract_type": "Event",
+    "strength": "Hard",
+    "evidence": "Inferred"
+  },
+  {
+    "edge_id": "L002",
+    "consumer_id": "S001",
+    "provider_id": "S006",
+    "contract_type": "Data",
+    "strength": "Soft",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L003",
+    "consumer_id": "S001",
+    "provider_id": "S002",
+    "contract_type": "Data",
+    "strength": "Soft",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L004",
+    "consumer_id": "S002",
+    "provider_id": "S005",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L005",
+    "consumer_id": "S002",
+    "provider_id": "S004",
+    "contract_type": "Auth",
+    "strength": "Soft",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L006",
+    "consumer_id": "S003",
+    "provider_id": "S005",
+    "contract_type": "Data",
+    "strength": "Soft",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L007",
+    "consumer_id": "S003",
+    "provider_id": "S002",
+    "contract_type": "Event",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L008",
+    "consumer_id": "S007",
+    "provider_id": "S006",
+    "contract_type": "Event",
+    "strength": "Soft",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L009",
+    "consumer_id": "S007",
+    "provider_id": "S004",
+    "contract_type": "Auth",
+    "strength": "Soft",
+    "evidence": "Inferred"
+  },
+  {
+    "edge_id": "L010",
+    "consumer_id": "S007",
+    "provider_id": "S005",
+    "contract_type": "Data",
+    "strength": "Hard",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L011",
+    "consumer_id": "S008",
+    "provider_id": "S006",
+    "contract_type": "Data",
+    "strength": "Hard",
+    "evidence": "Inferred"
+  },
+  {
+    "edge_id": "L012",
+    "consumer_id": "S008",
+    "provider_id": "S004",
+    "contract_type": "Auth",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L013",
+    "consumer_id": "S009",
+    "provider_id": "S006",
+    "contract_type": "Data",
+    "strength": "Hard",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L014",
+    "consumer_id": "S009",
+    "provider_id": "S004",
+    "contract_type": "API",
+    "strength": "Soft",
+    "evidence": "Inferred"
+  },
+  {
+    "edge_id": "L015",
+    "consumer_id": "S009",
+    "provider_id": "S007",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L016",
+    "consumer_id": "S011",
+    "provider_id": "S016",
+    "contract_type": "Event",
+    "strength": "Hard",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L017",
+    "consumer_id": "S011",
+    "provider_id": "S017",
+    "contract_type": "Event",
+    "strength": "Hard",
+    "evidence": "Inferred"
+  },
+  {
+    "edge_id": "L018",
+    "consumer_id": "S011",
+    "provider_id": "S007",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L019",
+    "consumer_id": "S012",
+    "provider_id": "S015",
+    "contract_type": "Data",
+    "strength": "Hard",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L020",
+    "consumer_id": "S012",
+    "provider_id": "S017",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L021",
+    "consumer_id": "S012",
+    "provider_id": "S016",
+    "contract_type": "Auth",
+    "strength": "Hard",
+    "evidence": "Inferred"
+  },
+  {
+    "edge_id": "L022",
+    "consumer_id": "S012",
+    "provider_id": "S020",
+    "contract_type": "API",
+    "strength": "Unknown",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L023",
+    "consumer_id": "S013",
+    "provider_id": "S020",
+    "contract_type": "Data",
+    "strength": "Unknown",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L024",
+    "consumer_id": "S013",
+    "provider_id": "S014",
+    "contract_type": "Event",
+    "strength": "Soft",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L025",
+    "consumer_id": "S013",
+    "provider_id": "S012",
+    "contract_type": "API",
+    "strength": "Soft",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L026",
+    "consumer_id": "S017",
+    "provider_id": "S016",
+    "contract_type": "Event",
+    "strength": "Soft",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L027",
+    "consumer_id": "S017",
+    "provider_id": "S020",
+    "contract_type": "Event",
+    "strength": "Hard",
+    "evidence": "Inferred"
+  },
+  {
+    "edge_id": "L028",
+    "consumer_id": "S017",
+    "provider_id": "S014",
+    "contract_type": "Auth",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L029",
+    "consumer_id": "S017",
+    "provider_id": "S007",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L030",
+    "consumer_id": "S018",
+    "provider_id": "S017",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Inferred"
+  },
+  {
+    "edge_id": "L031",
+    "consumer_id": "S018",
+    "provider_id": "S020",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Inferred"
+  },
+  {
+    "edge_id": "L032",
+    "consumer_id": "S019",
+    "provider_id": "S016",
+    "contract_type": "Data",
+    "strength": "Unknown",
+    "evidence": "Inferred"
+  },
+  {
+    "edge_id": "L033",
+    "consumer_id": "S019",
+    "provider_id": "S020",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L034",
+    "consumer_id": "S019",
+    "provider_id": "S030",
+    "contract_type": "API",
+    "strength": "Soft",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L035",
+    "consumer_id": "S021",
+    "provider_id": "S022",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Inferred"
+  },
+  {
+    "edge_id": "L036",
+    "consumer_id": "S021",
+    "provider_id": "S030",
+    "contract_type": "Auth",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L037",
+    "consumer_id": "S021",
+    "provider_id": "S020",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L038",
+    "consumer_id": "S022",
+    "provider_id": "S026",
+    "contract_type": "Event",
+    "strength": "Soft",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L039",
+    "consumer_id": "S022",
+    "provider_id": "S025",
+    "contract_type": "Event",
+    "strength": "Hard",
+    "evidence": "Inferred"
+  },
+  {
+    "edge_id": "L040",
+    "consumer_id": "S022",
+    "provider_id": "S024",
+    "contract_type": "Auth",
+    "strength": "Hard",
+    "evidence": "Inferred"
+  },
+  {
+    "edge_id": "L041",
+    "consumer_id": "S023",
+    "provider_id": "S026",
+    "contract_type": "Event",
+    "strength": "Hard",
+    "evidence": "Inferred"
+  },
+  {
+    "edge_id": "L042",
+    "consumer_id": "S023",
+    "provider_id": "S025",
+    "contract_type": "Data",
+    "strength": "Soft",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L043",
+    "consumer_id": "S027",
+    "provider_id": "S026",
+    "contract_type": "API",
+    "strength": "Soft",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L044",
+    "consumer_id": "S027",
+    "provider_id": "S022",
+    "contract_type": "Data",
+    "strength": "Hard",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L045",
+    "consumer_id": "S027",
+    "provider_id": "S024",
+    "contract_type": "Auth",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L046",
+    "consumer_id": "S027",
+    "provider_id": "S017",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L047",
+    "consumer_id": "S028",
+    "provider_id": "S022",
+    "contract_type": "Event",
+    "strength": "Hard",
+    "evidence": "Inferred"
+  },
+  {
+    "edge_id": "L048",
+    "consumer_id": "S028",
+    "provider_id": "S025",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L049",
+    "consumer_id": "S029",
+    "provider_id": "S025",
+    "contract_type": "Auth",
+    "strength": "Unknown",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L050",
+    "consumer_id": "S029",
+    "provider_id": "S022",
+    "contract_type": "Auth",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L051",
+    "consumer_id": "S029",
+    "provider_id": "S030",
+    "contract_type": "Event",
+    "strength": "Hard",
+    "evidence": "Inferred"
+  },
+  {
+    "edge_id": "L052",
+    "consumer_id": "S029",
+    "provider_id": "S020",
+    "contract_type": "API",
+    "strength": "Unknown",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L053",
+    "consumer_id": "S031",
+    "provider_id": "S035",
+    "contract_type": "Data",
+    "strength": "Hard",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L054",
+    "consumer_id": "S031",
+    "provider_id": "S040",
+    "contract_type": "Event",
+    "strength": "Unknown",
+    "evidence": "Inferred"
+  },
+  {
+    "edge_id": "L055",
+    "consumer_id": "S031",
+    "provider_id": "S027",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L056",
+    "consumer_id": "S032",
+    "provider_id": "S037",
+    "contract_type": "Auth",
+    "strength": "Hard",
+    "evidence": "Inferred"
+  },
+  {
+    "edge_id": "L057",
+    "consumer_id": "S032",
+    "provider_id": "S035",
+    "contract_type": "Event",
+    "strength": "Hard",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L058",
+    "consumer_id": "S032",
+    "provider_id": "S034",
+    "contract_type": "Data",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L059",
+    "consumer_id": "S032",
+    "provider_id": "S030",
+    "contract_type": "API",
+    "strength": "Soft",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L060",
+    "consumer_id": "S033",
+    "provider_id": "S036",
+    "contract_type": "Event",
+    "strength": "Soft",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L061",
+    "consumer_id": "S033",
+    "provider_id": "S035",
+    "contract_type": "Auth",
+    "strength": "Hard",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L062",
+    "consumer_id": "S037",
+    "provider_id": "S032",
+    "contract_type": "Auth",
+    "strength": "Soft",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L063",
+    "consumer_id": "S037",
+    "provider_id": "S035",
+    "contract_type": "Auth",
+    "strength": "Soft",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L064",
+    "consumer_id": "S037",
+    "provider_id": "S040",
+    "contract_type": "Event",
+    "strength": "Unknown",
+    "evidence": "Inferred"
+  },
+  {
+    "edge_id": "L065",
+    "consumer_id": "S037",
+    "provider_id": "S020",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L066",
+    "consumer_id": "S038",
+    "provider_id": "S034",
+    "contract_type": "Auth",
+    "strength": "Hard",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L067",
+    "consumer_id": "S038",
+    "provider_id": "S037",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L068",
+    "consumer_id": "S038",
+    "provider_id": "S032",
+    "contract_type": "Auth",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L069",
+    "consumer_id": "S039",
+    "provider_id": "S040",
+    "contract_type": "Event",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L070",
+    "consumer_id": "S039",
+    "provider_id": "S034",
+    "contract_type": "Event",
+    "strength": "Hard",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L071",
+    "consumer_id": "S039",
+    "provider_id": "S027",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L072",
+    "consumer_id": "S041",
+    "provider_id": "S044",
+    "contract_type": "API",
+    "strength": "Soft",
+    "evidence": "Inferred"
+  },
+  {
+    "edge_id": "L073",
+    "consumer_id": "S041",
+    "provider_id": "S042",
+    "contract_type": "Data",
+    "strength": "Hard",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L074",
+    "consumer_id": "S041",
+    "provider_id": "S046",
+    "contract_type": "API",
+    "strength": "Soft",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L075",
+    "consumer_id": "S041",
+    "provider_id": "S012",
+    "contract_type": "API",
+    "strength": "Soft",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L076",
+    "consumer_id": "S042",
+    "provider_id": "S047",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L077",
+    "consumer_id": "S042",
+    "provider_id": "S050",
+    "contract_type": "Data",
+    "strength": "Soft",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L078",
+    "consumer_id": "S042",
+    "provider_id": "S046",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L079",
+    "consumer_id": "S042",
+    "provider_id": "S012",
+    "contract_type": "API",
+    "strength": "Unknown",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L080",
+    "consumer_id": "S043",
+    "provider_id": "S047",
+    "contract_type": "API",
+    "strength": "Soft",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L081",
+    "consumer_id": "S043",
+    "provider_id": "S044",
+    "contract_type": "Event",
+    "strength": "Soft",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L082",
+    "consumer_id": "S047",
+    "provider_id": "S042",
+    "contract_type": "Auth",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L083",
+    "consumer_id": "S047",
+    "provider_id": "S044",
+    "contract_type": "Event",
+    "strength": "Soft",
+    "evidence": "Inferred"
+  },
+  {
+    "edge_id": "L084",
+    "consumer_id": "S047",
+    "provider_id": "S012",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L085",
+    "consumer_id": "S048",
+    "provider_id": "S045",
+    "contract_type": "Event",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L086",
+    "consumer_id": "S048",
+    "provider_id": "S044",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Inferred"
+  },
+  {
+    "edge_id": "L087",
+    "consumer_id": "S049",
+    "provider_id": "S047",
+    "contract_type": "Event",
+    "strength": "Soft",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L088",
+    "consumer_id": "S049",
+    "provider_id": "S044",
+    "contract_type": "API",
+    "strength": "Unknown",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L089",
+    "consumer_id": "S049",
+    "provider_id": "S045",
+    "contract_type": "Auth",
+    "strength": "Hard",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L090",
+    "consumer_id": "S049",
+    "provider_id": "S027",
+    "contract_type": "API",
+    "strength": "Unknown",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L091",
+    "consumer_id": "S051",
+    "provider_id": "S055",
+    "contract_type": "Auth",
+    "strength": "Soft",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L092",
+    "consumer_id": "S051",
+    "provider_id": "S060",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L093",
+    "consumer_id": "S051",
+    "provider_id": "S017",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L094",
+    "consumer_id": "S052",
+    "provider_id": "S060",
+    "contract_type": "Auth",
+    "strength": "Unknown",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L095",
+    "consumer_id": "S052",
+    "provider_id": "S054",
+    "contract_type": "Data",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L096",
+    "consumer_id": "S052",
+    "provider_id": "S055",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L097",
+    "consumer_id": "S052",
+    "provider_id": "S017",
+    "contract_type": "API",
+    "strength": "Unknown",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L098",
+    "consumer_id": "S053",
+    "provider_id": "S054",
+    "contract_type": "Auth",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L099",
+    "consumer_id": "S053",
+    "provider_id": "S056",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L100",
+    "consumer_id": "S057",
+    "provider_id": "S056",
+    "contract_type": "Data",
+    "strength": "Hard",
+    "evidence": "Inferred"
+  },
+  {
+    "edge_id": "L101",
+    "consumer_id": "S057",
+    "provider_id": "S052",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Inferred"
+  },
+  {
+    "edge_id": "L102",
+    "consumer_id": "S057",
+    "provider_id": "S002",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L103",
+    "consumer_id": "S058",
+    "provider_id": "S054",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L104",
+    "consumer_id": "S058",
+    "provider_id": "S052",
+    "contract_type": "Data",
+    "strength": "Soft",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L105",
+    "consumer_id": "S059",
+    "provider_id": "S055",
+    "contract_type": "Auth",
+    "strength": "Hard",
+    "evidence": "Observed"
+  },
+  {
+    "edge_id": "L106",
+    "consumer_id": "S059",
+    "provider_id": "S052",
+    "contract_type": "Event",
+    "strength": "Hard",
+    "evidence": "Confirmed"
+  },
+  {
+    "edge_id": "L107",
+    "consumer_id": "S059",
+    "provider_id": "S030",
+    "contract_type": "API",
+    "strength": "Hard",
+    "evidence": "Observed"
+  }
+]
