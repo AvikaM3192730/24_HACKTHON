@@ -43,6 +43,7 @@ interface SimpleResultViewProps {
   summary: ImpactSummary;
   mitigations: MitigationItem[];
   onBackToWizard: () => void;
+  onGoAdvanced: () => void;
   onDownloadReport: () => void;
   isDark: boolean;
 }
@@ -131,6 +132,7 @@ export function SimpleResultView({
   summary,
   mitigations,
   onBackToWizard,
+  onGoAdvanced,
   onDownloadReport,
   isDark,
 }: SimpleResultViewProps) {
@@ -141,6 +143,7 @@ export function SimpleResultView({
   const [viewportSize, setViewportSize] = useState({ width: 880, height: 420 });
   const [transform, setTransform] = useState({ x: 20, y: 16, scale: 0.9 });
   const canvasRef = useRef<HTMLDivElement | null>(null);
+  const [fitFlash, setFitFlash] = useState(false);
   const panRef = useRef({
     active: false,
     startX: 0,
@@ -683,7 +686,11 @@ export function SimpleResultView({
             </h3>
             <button
               type="button"
-              onClick={handleFit}
+              onClick={() => {
+                setFitFlash(true);
+                handleFit();
+                window.setTimeout(() => setFitFlash(false), 1100);
+              }}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-lg border border-slate-200 dark:border-slate-700 bg-[#F8FAFC] dark:bg-slate-900 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
             >
               <Maximize2 className="w-4 h-4" />
@@ -730,6 +737,11 @@ export function SimpleResultView({
               isDark ? 'saas-canvas-dark' : 'saas-canvas-light'
             }`}
           >
+            {fitFlash && (
+              <div className="absolute top-3 left-1/2 -translate-x-1/2 z-20 px-3 py-1.5 rounded-full bg-indigo-600 text-white text-sm font-medium shadow pointer-events-none">
+                View reset to fit
+              </div>
+            )}
             <div
               style={{
                 transform: `translate(${transform.x}px, ${transform.y}px) scale(${transform.scale})`,
@@ -737,7 +749,7 @@ export function SimpleResultView({
                 width: layout.worldWidth,
                 height: layout.worldHeight,
               }}
-              className="relative transition-transform duration-75 ease-out"
+              className={`relative transition-transform ease-out ${fitFlash ? 'duration-500' : 'duration-75'}`}
             >
               {/* Columns */}
               {layout.columns.map((col) => {
@@ -1056,6 +1068,14 @@ export function SimpleResultView({
             </span>
           </div>
         </section>
+
+        <button
+          type="button"
+          onClick={onGoAdvanced}
+          className="w-full text-left px-5 py-4 min-h-[56px] rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/40 text-base font-semibold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/40 transition-colors"
+        >
+          Go to Advanced view for the full breakdown &rarr;
+        </button>
 
         {/* ==================== TWO BIG BUTTONS AT BOTTOM ==================== */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-2 pb-4">
