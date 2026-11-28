@@ -6,6 +6,7 @@ import {
   getSummary,
   getWhy,
   loadGraph,
+  prepareGraph,
   runWhatIf,
 } from './adapter.js';
 import { AdvancedView } from './components/AdvancedView';
@@ -13,6 +14,7 @@ import { ReportView } from './components/ReportView';
 import { SimpleResultView } from './components/SimpleResultView';
 import { SimpleWizard } from './components/SimpleWizard';
 import { TopBar } from './components/TopBar';
+import { UploadDialog } from './components/UploadDialog';
 import type {
   ChangeType,
   DatasetName,
@@ -33,6 +35,9 @@ export default function App() {
   const scenarioRef = useRef(scenario);
   scenarioRef.current = scenario;
   const [reloadSeq, setReloadSeq] = useState(0);
+  const [customRaw, setCustomRaw] = useState<unknown>(null);
+  const [customLabel, setCustomLabel] = useState<string | null>(null);
+  const [uploadOpen, setUploadOpen] = useState(false);
 
   const [graph, setGraph] = useState<GraphData | null>(null);
   const [isLoadingGraph, setIsLoadingGraph] = useState(true);
@@ -62,7 +67,8 @@ export default function App() {
       setIsLoadingGraph(true);
       setLoadError(null);
       try {
-        const loaded = (await loadGraph(dataset)) as GraphData;
+        const loaded = (customRaw ? prepareGraph(customRaw) : await loadGraph(dataset)) as GraphData;
+        setSimpleScreen('wizard');
         if (cancelled) return;
         setGraph(loaded);
         const first = loaded.changes?.[0] ?? null;
@@ -83,7 +89,7 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [dataset, reloadSeq, executeWhatIf]);
+  }, [dataset, reloadSeq, customRaw, executeWhatIf]);
 
   // Re-run the check when the scenario changes
   useEffect(() => {
@@ -147,7 +153,23 @@ export default function App() {
           onRetryLoad={() => setReloadSeq((s) => s + 1)}
           isAdvancedView={isAdvancedView}
           onToggleAdvancedView={() => setIsAdvancedView((v) => !v)}
+          onOpenUpload={() => setUploadOpen(true)}
+          customLabel={customLabel}
+          onUseBuiltIn={() => {
+            setCustomRaw(null);
+            setCustomLabel(null);
+          }}
         />
+        {uploadOpen && (
+          <UploadDialog
+            onClose={() => setUploadOpen(false)}
+            onUse={(raw, label) => {
+              setCustomRaw(raw);
+              setCustomLabel(label);
+              setUploadOpen(false);
+            }}
+          />
+        )}
 
         {!isAdvancedView ? (
           simpleScreen === 'wizard' ? (
