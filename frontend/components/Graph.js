@@ -10,6 +10,17 @@ const ForceGraph2D = dynamic(
   { ssr: false }
 );
 
+
+import dynamic from "next/dynamic";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { LEVELS } from "../lib/impact";
+
+// react-force-graph must stay client-only (it uses the canvas API)
+const ForceGraph2D = dynamic(
+  () => import("react-force-graph-2d"),
+  { ssr: false }
+);
+
 const RISK_COLORS = { 3: "#e5484d", 2: "#f5a524", 1: "#8e8e93" };
 const TIER_COLORS = { "Tier 0": "#e5484d", "Tier 1": "#f5a524", "Tier 2": "#46a758" };
 const LEGACY_RISK = { high: "#e5484d", medium: "#f5a524", low: "#46a758" };
@@ -18,6 +29,20 @@ const DIM = "#e3e3e6";
 
 export default function Graph({ graph, selected, impact, onSelect }) {
   const fgRef = useRef();
+  const wrapRef = useRef();
+  // Size the canvas explicitly. Without width/height props the graph library
+  // can measure the window instead of its container, and the canvas then
+  // overflows onto the side panel and swallows every click there.
+  const [size, setSize] = useState({ width: 0, height: 0 });
+  useEffect(() => {
+    if (!wrapRef.current) return;
+    const ro = new ResizeObserver((entries) => {
+      const r = entries[0].contentRect;
+      setSize({ width: Math.floor(r.width), height: Math.floor(r.height) });
+    });
+    ro.observe(wrapRef.current);
+    return () => ro.disconnect();
+  }, []);
   const idOf = (x) => (typeof x === "object" ? x.id : x);
 
   const nodeFill = (n) => {
@@ -69,8 +94,12 @@ export default function Graph({ graph, selected, impact, onSelect }) {
   );
 
   return (
+    <div ref={wrapRef} style={{ width: "100%", height: "100%", overflow: "hidden" }}>
+      {size.width > 0 && size.height > 0 && (
     <ForceGraph2D
       ref={fgRef}
+      width={size.width}
+      height={size.height}
       graphData={graph}
       onEngineStop={() => fgRef.current && fgRef.current.zoomToFit(400, 60)}
       nodeCanvasObject={paintNode}
@@ -98,5 +127,7 @@ export default function Graph({ graph, selected, impact, onSelect }) {
       linkDirectionalArrowRelPos={1}
       onNodeClick={(node) => onSelect(node.id)}
     />
+      )}
+    </div>
   );
 }
