@@ -5,7 +5,10 @@
   "description": "Reads the sample app and writes graph.json",
   "main": "index.js",
   "scripts": {
-    "parse": "node index.js"
+    "parse": "node index.js",
+    "parse:ps04": "node ps04.js",
+    "validate": "node validate.mjs",
+    "test": "node validate.mjs"
   },
   "dependencies": {
     "madge": "*"
