@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { blastRadius, summarize, mitigations, edgeLevel, firstHopMatches, LEVELS, LEVEL_NAMES } from "../lib/impact";
 import { scenarioGraph, SCENARIOS } from "../lib/scenario";
+import RulesApplied from "./RulesApplied";
 
 const PS04_TYPES = [
   "Unavailable",
@@ -191,6 +192,7 @@ export default function WhatIfBox({ graph, impact, onRun, onClear }) {
               </ul>
             </details>
           )}
+          {isPs04 && <RulesApplied graph={sg} impact={impact} nameOf={nameOf} />}
           <p style={{ margin: "6px 0", fontSize: 12, color: "#666" }}>
             Click any dot on the map to see its path, links and how it is exposed.
           </p>
