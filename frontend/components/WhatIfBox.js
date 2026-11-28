@@ -25,6 +25,10 @@ export default function WhatIfBox({ graph, impact, onRun, onClear }) {
   const [changeType, setChangeType] = useState(types[0]);
 
   const summary = useMemo(() => (impact ? summarize(impact) : null), [impact]);
+  const directCount = useMemo(
+    () => (impact ? graph.links.filter((l) => (typeof l.target === "object" ? l.target.id : l.target) === impact.root).length : 0),
+    [impact, graph]
+  );
   const advice = useMemo(() => (impact ? mitigations(graph, impact, 6) : []), [impact, graph]);
   const nameOf = (id) => {
     const n = graph.nodes.find((x) => x.id === id);
@@ -106,8 +110,12 @@ export default function WhatIfBox({ graph, impact, onRun, onClear }) {
           )}
           {summary.total === 0 && (
             <p style={{ margin: "6px 0" }}>
-              No consumer is exposed to this kind of change on the current map. That means safe,
-              not risk-free: inferred links could hide more.
+              {directCount === 0
+                ? `No service depends on ${nameOf(impact.root)}, so this change reaches nobody.`
+                : `${nameOf(impact.root)} has ${directCount} direct ${
+                    directCount === 1 ? "dependent" : "dependents"
+                  }, but no dependents use this contract type (${impact.changeType}), so nothing is exposed.`}{" "}
+              That means safe on the current map, not risk-free: inferred links could hide more.
             </p>
           )}
           <p style={{ margin: "6px 0", fontSize: 12, color: "#888" }}>
