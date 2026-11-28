@@ -17,6 +17,7 @@ Pitch line: "A weather forecast for changes: what could break, how badly, and ho
 1. Switch to "Sample app (code scan)". "The scanner reads real imports with madge. db.js is red: everything depends on it."
 2. "report.js is unsure: it loads a module at runtime with a dynamic require, so the scanner flags it instead of guessing."
 3. Point at the planted breakages in sample-app/README.md: renamed function, renamed column, deleted export.
+4. Evolving architecture, live: add a small file to `sample-app/src` (for example `shipping.js` that imports `db.js`), run `npm run parse`, refresh. "The header note names what changed: +1 component, +1 link, shipping.js -> db.js. The history dropdown lists the recent scans. The architecture evolves; the tool tracks it."
 
 ## Backup
 
