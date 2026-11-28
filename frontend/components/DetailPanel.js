@@ -76,7 +76,7 @@ export default function DetailPanel({ graph, selected, impact }) {
         {l.kind || "link"} · {(l.strength || "?").toLowerCase()} · {(l.evidence || "?").toLowerCase()}
       </Tag>
       {l.telemetry && l.telemetry.errorRate >= 0.3 && (
-        <Tag unsure>fails {Math.round(l.telemetry.errorRate * 100)}% of calls</Tag>
+        <Tag unsure>fails {Math.round(l.telemetry.errorRate * 100)}% of calls (sample data)</Tag>
       )}
       {l.unsure && (
         <div style={{ fontSize: 12, color: "#666" }}>Unsure: {l.unsureReason}</div>
