@@ -43,7 +43,12 @@ export default function Graph({ graph, selected, impact, onSelect }) {
   useEffect(() => {
     if (fgRef.current) {
       const charge = fgRef.current.d3Force("charge");
-      if (charge) charge.strength(-80);
+      if (charge) {
+        // The sample app is tiny, so keep unlinked files (like report.js) near the rest.
+        const small = graph.dataset === "sampleapp";
+        charge.strength(small ? -25 : -80);
+        if (small && charge.distanceMax) charge.distanceMax(120);
+      }
     }
   }, [graph]);
   // Keep the whole map in frame when a what-if result changes the picture.
@@ -95,8 +100,10 @@ export default function Graph({ graph, selected, impact, onSelect }) {
       }
       // Labels only for the selected service and the ones a what-if flagged;
       // everything else stays unlabelled so the map stays readable.
+      // The sample app is small, so its file names are always shown.
       const inImpact = Boolean(impact) && (n.id === impact.root || Boolean(impact.affected[n.id]));
-      if (n.id !== selected && !inImpact) return;
+      const small = graph.dataset === "sampleapp";
+      if (n.id !== selected && !inImpact && !small) return;
       const label = n.name || n.id;
       const fontSize = Math.max(11 / globalScale, 2.5);
       ctx.font = fontSize + "px sans-serif";
