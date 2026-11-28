@@ -174,6 +174,7 @@ export default function App() {
               summary={summary}
               mitigations={mitigations}
               onBackToWizard={() => setSimpleScreen('wizard')}
+              onGoAdvanced={() => setIsAdvancedView(true)}
               onDownloadReport={handleExport}
               isDark={isDark}
             />
