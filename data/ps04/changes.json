@@ -1,0 +1,254 @@
+[
+  {
+    "change_id": "CH001",
+    "component_id": "S036",
+    "change_type": "Unavailable",
+    "description": "Proposed change to S036: Unavailable.",
+    "urgency": "Planned"
+  },
+  {
+    "change_id": "CH002",
+    "component_id": "S033",
+    "change_type": "API incompatible",
+    "description": "Proposed change to S033: API incompatible.",
+    "urgency": "Emergency"
+  },
+  {
+    "change_id": "CH003",
+    "component_id": "S002",
+    "change_type": "Event incompatible",
+    "description": "Proposed change to S002: Event incompatible.",
+    "urgency": "Planned"
+  },
+  {
+    "change_id": "CH004",
+    "component_id": "S023",
+    "change_type": "Auth incompatible",
+    "description": "Proposed change to S023: Auth incompatible.",
+    "urgency": "Emergency"
+  },
+  {
+    "change_id": "CH005",
+    "component_id": "S057",
+    "change_type": "Auth incompatible",
+    "description": "Proposed change to S057: Auth incompatible.",
+    "urgency": "Emergency"
+  },
+  {
+    "change_id": "CH006",
+    "component_id": "S009",
+    "change_type": "Event incompatible",
+    "description": "Proposed change to S009: Event incompatible.",
+    "urgency": "Emergency"
+  },
+  {
+    "change_id": "CH007",
+    "component_id": "S002",
+    "change_type": "Schema incompatible",
+    "description": "Proposed change to S002: Schema incompatible.",
+    "urgency": "Planned"
+  },
+  {
+    "change_id": "CH008",
+    "component_id": "S001",
+    "change_type": "Event incompatible",
+    "description": "Proposed change to S001: Event incompatible.",
+    "urgency": "Emergency"
+  },
+  {
+    "change_id": "CH009",
+    "component_id": "S006",
+    "change_type": "Event incompatible",
+    "description": "Proposed change to S006: Event incompatible.",
+    "urgency": "Emergency"
+  },
+  {
+    "change_id": "CH010",
+    "component_id": "S040",
+    "change_type": "Event incompatible",
+    "description": "Proposed change to S040: Event incompatible.",
+    "urgency": "Emergency"
+  },
+  {
+    "change_id": "CH011",
+    "component_id": "S026",
+    "change_type": "Event incompatible",
+    "description": "Proposed change to S026: Event incompatible.",
+    "urgency": "Planned"
+  },
+  {
+    "change_id": "CH012",
+    "component_id": "S011",
+    "change_type": "API incompatible",
+    "description": "Proposed change to S011: API incompatible.",
+    "urgency": "Planned"
+  },
+  {
+    "change_id": "CH013",
+    "component_id": "S006",
+    "change_type": "Unavailable",
+    "description": "Proposed change to S006: Unavailable.",
+    "urgency": "Planned"
+  },
+  {
+    "change_id": "CH014",
+    "component_id": "S056",
+    "change_type": "Event incompatible",
+    "description": "Proposed change to S056: Event incompatible.",
+    "urgency": "Emergency"
+  },
+  {
+    "change_id": "CH015",
+    "component_id": "S029",
+    "change_type": "Unavailable",
+    "description": "Proposed change to S029: Unavailable.",
+    "urgency": "Planned"
+  },
+  {
+    "change_id": "CH016",
+    "component_id": "S058",
+    "change_type": "Auth incompatible",
+    "description": "Proposed change to S058: Auth incompatible.",
+    "urgency": "Emergency"
+  },
+  {
+    "change_id": "CH017",
+    "component_id": "S044",
+    "change_type": "Schema incompatible",
+    "description": "Proposed change to S044: Schema incompatible.",
+    "urgency": "Emergency"
+  },
+  {
+    "change_id": "CH018",
+    "component_id": "S011",
+    "change_type": "Unavailable",
+    "description": "Proposed change to S011: Unavailable.",
+    "urgency": "Emergency"
+  },
+  {
+    "change_id": "CH019",
+    "component_id": "S026",
+    "change_type": "Auth incompatible",
+    "description": "Proposed change to S026: Auth incompatible.",
+    "urgency": "Emergency"
+  },
+  {
+    "change_id": "CH020",
+    "component_id": "S045",
+    "change_type": "Event incompatible",
+    "description": "Proposed change to S045: Event incompatible.",
+    "urgency": "Planned"
+  },
+  {
+    "change_id": "CH021",
+    "component_id": "S040",
+    "change_type": "Schema incompatible",
+    "description": "Proposed change to S040: Schema incompatible.",
+    "urgency": "Planned"
+  },
+  {
+    "change_id": "CH022",
+    "component_id": "S052",
+    "change_type": "API incompatible",
+    "description": "Proposed change to S052: API incompatible.",
+    "urgency": "Emergency"
+  },
+  {
+    "change_id": "CH023",
+    "component_id": "S042",
+    "change_type": "API incompatible",
+    "description": "Proposed change to S042: API incompatible.",
+    "urgency": "Emergency"
+  },
+  {
+    "change_id": "CH024",
+    "component_id": "S046",
+    "change_type": "Schema incompatible",
+    "description": "Proposed change to S046: Schema incompatible.",
+    "urgency": "Emergency"
+  },
+  {
+    "change_id": "CH025",
+    "component_id": "S034",
+    "change_type": "Event incompatible",
+    "description": "Proposed change to S034: Event incompatible.",
+    "urgency": "Planned"
+  },
+  {
+    "change_id": "CH026",
+    "component_id": "S060",
+    "change_type": "API incompatible",
+    "description": "Proposed change to S060: API incompatible.",
+    "urgency": "Emergency"
+  },
+  {
+    "change_id": "CH027",
+    "component_id": "S060",
+    "change_type": "Auth incompatible",
+    "description": "Proposed change to S060: Auth incompatible.",
+    "urgency": "Planned"
+  },
+  {
+    "change_id": "CH028",
+    "component_id": "S059",
+    "change_type": "Schema incompatible",
+    "description": "Proposed change to S059: Schema incompatible.",
+    "urgency": "Emergency"
+  },
+  {
+    "change_id": "CH029",
+    "component_id": "S039",
+    "change_type": "API incompatible",
+    "description": "Proposed change to S039: API incompatible.",
+    "urgency": "Emergency"
+  },
+  {
+    "change_id": "CH030",
+    "component_id": "S058",
+    "change_type": "Unavailable",
+    "description": "Proposed change to S058: Unavailable.",
+    "urgency": "Planned"
+  },
+  {
+    "change_id": "CH031",
+    "component_id": "S024",
+    "change_type": "Auth incompatible",
+    "description": "Proposed change to S024: Auth incompatible.",
+    "urgency": "Emergency"
+  },
+  {
+    "change_id": "CH032",
+    "component_id": "S052",
+    "change_type": "Auth incompatible",
+    "description": "Proposed change to S052: Auth incompatible.",
+    "urgency": "Emergency"
+  },
+  {
+    "change_id": "CH033",
+    "component_id": "S024",
+    "change_type": "API incompatible",
+    "description": "Proposed change to S024: API incompatible.",
+    "urgency": "Planned"
+  },
+  {
+    "change_id": "CH034",
+    "component_id": "S001",
+    "change_type": "Event incompatible",
+    "description": "Proposed change to S001: Event incompatible.",
+    "urgency": "Emergency"
+  },
+  {
+    "change_id": "CH035",
+    "component_id": "S011",
+    "change_type": "Auth incompatible",
+    "description": "Proposed change to S011: Auth incompatible.",
+    "urgency": "Planned"
+  },
+  {
+    "change_id": "CH036",
+    "component_id": "S034",
+    "change_type": "Unavailable",
+    "description": "Proposed change to S034: Unavailable.",
+    "urgency": "Emergency"
+  }
+]
