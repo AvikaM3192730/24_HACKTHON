@@ -1,0 +1,13 @@
+{
+  "name": "before-it-breaks-parser",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Reads the sample app and writes graph.json",
+  "main": "index.js",
+  "scripts": {
+    "parse": "node index.js"
+  },
+  "dependencies": {
+    "madge": "*"
+  }
+}
