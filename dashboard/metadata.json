@@ -1,0 +1,6 @@
+{
+  "name": "Before It Breaks",
+  "description": "Change-impact analysis dashboard visualizing dependency blast radius, hop-by-hop propagation, uncertainty ranges, and what-if mitigations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
