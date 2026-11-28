@@ -1,0 +1,53 @@
+{
+  "dataset": "sampleapp",
+  "scannedAt": "2026-11-28T03:30:00Z",
+  "rules": {
+    "propagation": "consumer-to-provider reverse traversal",
+    "uncertaintyPolicy": "Flag Inferred edges and Unknown strength links"
+  },
+  "scanNote": {
+    "previousScannedAt": "2026-11-21T03:30:00Z",
+    "addedNodes": ["notifications-worker"],
+    "removedNodes": [],
+    "addedLinks": [
+      { "source": "notifications-worker", "target": "user-db", "kind": "Data" }
+    ],
+    "removedLinks": []
+  },
+  "history": [
+    {
+      "id": "sa-1w",
+      "label": "Last week",
+      "scannedAt": "2026-11-21T03:30:00Z",
+      "nodeCount": 5,
+      "linkCount": 4
+    },
+    {
+      "id": "sa-now",
+      "label": "Current scan",
+      "scannedAt": "2026-11-28T03:30:00Z",
+      "nodeCount": 6,
+      "linkCount": 5
+    }
+  ],
+  "nodes": [
+    { "id": "user-db", "name": "Users DB", "domain": "Core Data", "type": "database", "criticality": "Critical", "version": "pg-16.1", "owner": "Platform", "dependents": 3, "unsure": false, "unsureReason": null },
+    { "id": "auth-api", "name": "Auth API", "domain": "Identity", "type": "api", "criticality": "Critical", "version": "2.1.0", "owner": "Identity", "dependents": 2, "unsure": false, "unsureReason": null },
+    { "id": "billing-svc", "name": "Billing Service", "domain": "Billing", "type": "service", "criticality": "High", "version": "1.9.0", "owner": "Billing", "dependents": 1, "unsure": false, "unsureReason": null },
+    { "id": "web-portal", "name": "Web Portal", "domain": "Frontend", "type": "api", "criticality": "High", "version": "4.4.0", "owner": "Web Team", "dependents": 0, "unsure": false, "unsureReason": null },
+    { "id": "notifications-worker", "name": "Notifications Worker", "domain": "Messaging", "type": "queue", "criticality": "Medium", "version": "1.0.2", "owner": "Growth", "dependents": 0, "unsure": true, "unsureReason": "Inferred SQL read replica usage without dedicated service account." },
+    { "id": "reporting-cron", "name": "Reporting Cron", "domain": "Analytics", "type": "service", "criticality": "Low", "version": "1.1.0", "owner": "Data Ops", "dependents": 0, "unsure": false, "unsureReason": null }
+  ],
+  "links": [
+    { "source": "auth-api", "target": "user-db", "kind": "Data", "strength": "Hard", "evidence": "Confirmed", "unsure": false, "unsureReason": null, "telemetry": { "calls": 92000, "observations": 7100, "errorRate": 0.001, "avgLatencyMs": 7.2, "lastSeen": "2026-11-28T03:20:00Z" } },
+    { "source": "billing-svc", "target": "user-db", "kind": "Data", "strength": "Hard", "evidence": "Confirmed", "unsure": false, "unsureReason": null, "telemetry": { "calls": 18400, "observations": 1450, "errorRate": 0.002, "avgLatencyMs": 12.1, "lastSeen": "2026-11-28T03:18:00Z" } },
+    { "source": "web-portal", "target": "auth-api", "kind": "Auth", "strength": "Hard", "evidence": "Confirmed", "unsure": false, "unsureReason": null, "telemetry": { "calls": 140000, "observations": 11200, "errorRate": 0.001, "avgLatencyMs": 9.4, "lastSeen": "2026-11-28T03:29:00Z" } },
+    { "source": "web-portal", "target": "billing-svc", "kind": "API", "strength": "Soft", "evidence": "Confirmed", "unsure": false, "unsureReason": null, "telemetry": { "calls": 21000, "observations": 1800, "errorRate": 0.003, "avgLatencyMs": 24.5, "lastSeen": "2026-11-28T03:25:00Z" } },
+    { "source": "notifications-worker", "target": "user-db", "kind": "Data", "strength": "Unknown", "evidence": "Inferred", "unsure": true, "unsureReason": "Inferred direct query from worker logs; no OpenTelemetry trace.", "telemetry": { "calls": 320, "observations": 12, "errorRate": 0.02, "avgLatencyMs": 45.0, "lastSeen": "2026-11-22T12:00:00Z" } }
+  ],
+  "changes": [
+    { "id": "SA001", "component": "user-db", "type": "Schema incompatible", "urgency": "Critical", "description": "Rename users.email_verified to email_verified_at timestamp." },
+    { "id": "SA002", "component": "auth-api", "type": "Auth incompatible", "urgency": "High", "description": "Enforce PKCE and drop implicit OAuth grant." },
+    { "id": "SA003", "component": "billing-svc", "type": "API incompatible", "urgency": "Medium", "description": "Return invoice amounts in minor units (paise/cents)." }
+  ]
+}
