@@ -1,6 +1,6 @@
 # Before It Breaks
 
-Change one file, and the map lights up everything it can break — with a risk level and an honest "unsure" flag for links the tool cannot see.
+Change one file, and the map lights up everything it can break, with a risk level and an honest "unsure" flag for links the tool cannot see.
 
 Built for the InnoVedam 24-hour hackathon (problem statement 2).
 
