@@ -107,6 +107,8 @@ sample-app/   a small JavaScript app with 3 planted breakages
 docs/         data format, team plan, demo script
 ```
 
+![How it works: six steps from data to a checked answer](docs/architecture.png)
+
 ## Honest limits
 
 - The workbook rule R2 does not name "Schema incompatible". We treat it as a Data link.
