@@ -1,0 +1,17 @@
+source,target,kind,strength,evidence
+S01,S03,Auth,Hard,Confirmed
+S02,S03,Auth,Hard,Confirmed
+S01,S04,API,Hard,Observed
+S01,S05,API,Hard,Confirmed
+S05,S06,API,Hard,Confirmed
+S06,S07,API,Hard,Observed
+S06,S08,Data,Hard,Confirmed
+S06,S09,API,Soft,Confirmed
+S09,S08,Data,Hard,Inferred
+S09,S10,API,Hard,Confirmed
+S10,S09,Event,Soft,Inferred
+S07,S06,Event,Soft,Confirmed
+S11,S06,Event,Hard,Confirmed
+S11,S03,Auth,Soft,Confirmed
+S12,S08,Data,Soft,Inferred
+S12,S09,Data,Unknown,Inferred
