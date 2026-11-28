@@ -1,0 +1,13 @@
+id,name,owner,criticality,domain,type
+S01,web-storefront,Team Web,Tier 1,Frontend,API
+S02,mobile-app-api,Team Mobile,Tier 1,Frontend,Gateway
+S03,auth-service,Team Identity,Tier 0,Identity,API
+S04,catalog-service,Team Catalog,Tier 1,Commerce,API
+S05,cart-service,Team Shop,Tier 1,Commerce,API
+S06,checkout-service,Team Shop,Tier 0,Commerce,API
+S07,payments-gateway,Team Payments,Tier 0,Billing,Gateway
+S08,orders-db,Team Shop,Tier 0,Commerce,Database
+S09,inventory-service,Team Fulfillment,Tier 1,Fulfillment,API
+S10,shipping-adapter,Team Fulfillment,Tier 2,Fulfillment,Adapter
+S11,notification-worker,Team Comms,Tier 2,Platform,Worker
+S12,analytics-pipeline,Team Data,Tier 2,Analytics,Scheduler
