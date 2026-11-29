@@ -13,7 +13,7 @@ import {
   CHANGE_TYPES,
   buildSimpleTrafficSentence,
 } from '../utils/formatters';
-import { SCENARIOS } from '../adapter.js';
+import { SCENARIOS, getKindLine } from '../adapter.js';
 import { DependencyGraph } from './DependencyGraph';
 
 interface AdvancedViewProps {
@@ -173,6 +173,9 @@ export function AdvancedView({
           <p className="text-xl font-semibold text-slate-900 dark:text-slate-100 mb-4">
             {buildSimpleTrafficSentence(summary)}
           </p>
+          {result && getKindLine(result) && (
+            <p className="text-base text-slate-600 dark:text-slate-300 -mt-2 mb-4">{getKindLine(result)}</p>
+          )}
           <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
             <div className="rounded-2xl border border-rose-200 bg-rose-50 dark:bg-rose-950/30 dark:border-rose-900 p-4">
               <div className="text-3xl font-bold text-rose-700 dark:text-rose-300">{summary.High}</div>
