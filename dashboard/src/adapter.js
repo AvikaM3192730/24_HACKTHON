@@ -6,6 +6,7 @@
 import { blastRadius, mitigations as engineMitigations, LEVEL_NAMES, LEVELS, edgeLevel, firstHopMatches } from './lib/impact';
 import { scenarioGraph } from './lib/scenario';
 import { whyExposed } from './lib/why';
+import { kindLine } from './lib/kinds';
 
 export const SCENARIOS = [
   { id: 'mapped', label: 'As mapped' },
@@ -134,4 +135,9 @@ export function getWhy(graph, result, nodeId) {
   if (!graph || !result || !result._engine) return [];
   const names = new Map(graph.nodes.map((n) => [n.id, n.name]));
   return whyExposed(result._graph, result._engine, nodeId, (id) => names.get(id) || id);
+}
+
+/** One line: how many affected services are hit through each kind of link. */
+export function getKindLine(result) {
+  return result && result._graph ? kindLine(result._graph, result) : '';
 }
