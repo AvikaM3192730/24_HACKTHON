@@ -8,7 +8,7 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react';
-import { linkCheckLabel } from '../adapter';
+import { linkCheckLabel, getKindLine } from '../adapter';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type {
   AffectedEntry,
@@ -542,6 +542,9 @@ export function SimpleResultView({
           <p className="text-xl sm:text-2xl font-semibold text-slate-900 dark:text-slate-100 leading-snug">
             {buildSimpleTrafficSentence(summary)}
           </p>
+          {result && getKindLine(result) && (
+            <p className="text-base text-slate-600 dark:text-slate-300">{getKindLine(result)}</p>
+          )}
 
           {summary.total === 0 && (
             <p className="text-base text-slate-600 dark:text-slate-300">
