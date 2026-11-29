@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { blastRadius, summarize, mitigations, edgeLevel, firstHopMatches, LEVELS, LEVEL_NAMES } from "../lib/impact";
 import { scenarioGraph, SCENARIOS } from "../lib/scenario";
 import RulesApplied from "./RulesApplied";
+import { kindLine } from "../lib/kinds";
 
 const PS04_TYPES = [
   "Unavailable",
@@ -153,6 +154,9 @@ export default function WhatIfBox({ graph, impact, onRun, onClear }) {
             <b style={{ color: "#666" }}>{summary.Uncertain} uncertain</b>.{" "}
             {summary.direct} direct, {summary.indirect} indirect.
           </p>
+          {summary.total > 0 && (
+            <p style={{ margin: "6px 0", color: "#444" }}>{kindLine(sg, impact)}</p>
+          )}
           {summary.lowConfidence > 0 && (
             <p style={{ margin: "6px 0", color: "#666" }}>
               {summary.lowConfidence} result(s) are low confidence because they pass through
